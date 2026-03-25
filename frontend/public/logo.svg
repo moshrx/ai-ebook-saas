@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#6366f1"/>
+      <stop offset="50%" style="stop-color:#8b5cf6"/>
+      <stop offset="100%" style="stop-color:#a855f7"/>
+    </linearGradient>
+    <linearGradient id="bindGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b"/>
+      <stop offset="100%" style="stop-color:#ea580c"/>
+    </linearGradient>
+  </defs>
+  
+  <!-- Background rounded square -->
+  <rect x="2" y="4" width="36" height="32" rx="6" fill="url(#logoGradient)"/>
+  
+  <!-- Pages -->
+  <rect x="8" y="10" width="10" height="20" rx="1" fill="white" opacity="0.9"/>
+  <rect x="14" y="10" width="10" height="20" rx="1" fill="white" opacity="0.7"/>
+  <rect x="20" y="10" width="10" height="20" rx="1" fill="white" opacity="0.5"/>
+  
+  <!-- Binding/Spine accent -->
+  <rect x="18" y="8" width="4" height="24" rx="2" fill="url(#bindGradient)"/>
+  
+  <!-- Binding holes -->
+  <circle cx="20" cy="13" r="1" fill="white"/>
+  <circle cx="20" cy="19" r="1" fill="white"/>
+  <circle cx="20" cy="25" r="1" fill="white"/>
+</svg>
