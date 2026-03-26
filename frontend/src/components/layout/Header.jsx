@@ -1,8 +1,11 @@
 import { useState, useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 
-const Header = ({ onStartCreating, isAppPage = false }) => {
+const Header = ({ isAppPage = false }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
+  const isHomePage = location.pathname === '/';
 
   useEffect(() => {
     const handleScroll = () => {
@@ -13,9 +16,14 @@ const Header = ({ onStartCreating, isAppPage = false }) => {
   }, []);
 
   const scrollToSection = (sectionId) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+    if (isHomePage) {
+      const element = document.getElementById(sectionId);
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' });
+      }
+    } else {
+      // Navigate to home page with hash
+      window.location.assign(`/#${sectionId}`);
     }
     setIsMobileMenuOpen(false);
   };
@@ -31,7 +39,7 @@ const Header = ({ onStartCreating, isAppPage = false }) => {
       <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-gray-200/80">
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
-            <a href="/" className="flex items-center gap-3 group">
+            <Link to="/" className="flex items-center gap-3 group">
               <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-purple-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 group-hover:shadow-indigo-500/30 transition-shadow">
                 <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
@@ -44,13 +52,13 @@ const Header = ({ onStartCreating, isAppPage = false }) => {
                 </h1>
                 <p className="text-[10px] text-gray-500 font-medium tracking-wide uppercase">AI-Powered</p>
               </div>
-            </a>
-            <a
-              href="/"
+            </Link>
+            <Link
+              to="/"
               className="text-sm font-medium text-gray-600 hover:text-gray-900 transition-colors"
             >
               ← Back to Home
-            </a>
+            </Link>
           </div>
         </div>
       </header>
@@ -60,7 +68,7 @@ const Header = ({ onStartCreating, isAppPage = false }) => {
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
+        isScrolled || !isHomePage
           ? 'bg-white/80 backdrop-blur-xl border-b border-gray-200/80 shadow-sm'
           : 'bg-transparent'
       }`}
@@ -68,7 +76,7 @@ const Header = ({ onStartCreating, isAppPage = false }) => {
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
-          <a href="/" className="flex items-center gap-3 group">
+          <Link to="/" className="flex items-center gap-3 group">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-violet-500 to-purple-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 group-hover:shadow-indigo-500/30 group-hover:scale-105 transition-all duration-300">
               <svg className="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
@@ -81,7 +89,7 @@ const Header = ({ onStartCreating, isAppPage = false }) => {
               </h1>
               <p className="text-[10px] text-gray-500 font-medium tracking-wide uppercase">AI-Powered</p>
             </div>
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center gap-8">
@@ -105,12 +113,12 @@ const Header = ({ onStartCreating, isAppPage = false }) => {
             >
               View Templates
             </button>
-            <button
-              onClick={onStartCreating}
+            <Link
+              to="/app"
               className="px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500 rounded-xl shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-105 transition-all duration-300"
             >
               Start Creating
-            </button>
+            </Link>
           </div>
 
           {/* Mobile Menu Button */}
@@ -141,15 +149,13 @@ const Header = ({ onStartCreating, isAppPage = false }) => {
                   {link.label}
                 </button>
               ))}
-              <button
-                onClick={() => {
-                  onStartCreating();
-                  setIsMobileMenuOpen(false);
-                }}
-                className="mt-2 px-5 py-3 text-sm font-semibold text-white bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500 rounded-xl"
+              <Link
+                to="/app"
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="mt-2 px-5 py-3 text-sm font-semibold text-white bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500 rounded-xl text-center"
               >
                 Start Creating
-              </button>
+              </Link>
             </nav>
           </div>
         )}

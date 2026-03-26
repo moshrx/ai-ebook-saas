@@ -49,7 +49,7 @@ const Templates = () => {
 
         {/* Templates Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {templates.map((template, index) => (
+          {templates.map((template) => (
             <div
               key={template.name}
               className="group relative bg-gray-50 rounded-3xl overflow-hidden border border-gray-100 hover:border-gray-200 transition-all duration-300 hover:shadow-2xl hover:shadow-gray-200/50"

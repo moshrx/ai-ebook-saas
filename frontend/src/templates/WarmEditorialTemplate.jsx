@@ -17,7 +17,7 @@ const getPageSize = (pageSize) => {
   return [width, height];
 };
 
-const createStyles = (pageSize) => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   // Cover Page
   coverPage: {
     backgroundColor: '#FAF7F0',
@@ -171,8 +171,21 @@ const createStyles = (pageSize) => StyleSheet.create({
 });
 
 const WarmEditorialTemplate = ({ data, pageSize = 'A4' }) => {
-  const styles = createStyles(pageSize);
+  const styles = createStyles();
   const pdfPageSize = getPageSize(pageSize);
+  const getChapterHeader = (chapter, index) => {
+    if (chapter?.chapterNumber <= 0) {
+      return { label: '', title: chapter?.chapterTitle || `Chapter ${index + 1}` };
+    }
+    return {
+      label: `Chapter ${chapter?.chapterNumber || index + 1}`,
+      title: chapter?.chapterTitle || `Chapter ${index + 1}`
+    };
+  };
+  const formatTocNumber = (chapter, index) => {
+    if (chapter?.chapterNumber <= 0) return '';
+    return `${chapter?.chapterNumber || index + 1}.`;
+  };
 
   const safeData = {
     title: data?.title || 'Untitled',
@@ -204,7 +217,7 @@ const WarmEditorialTemplate = ({ data, pageSize = 'A4' }) => {
         </View>
         {safeData.chapters.map((chapter, index) => (
           <View key={index} style={styles.tocItem}>
-            <Text style={styles.tocNumber}>{chapter?.chapterNumber || index + 1}.</Text>
+            <Text style={styles.tocNumber}>{formatTocNumber(chapter, index)}</Text>
             <Text style={styles.tocChapterTitle}>{chapter?.chapterTitle || `Chapter ${index + 1}`}</Text>
             <Text style={styles.tocPageNum}>{index + 3}</Text>
           </View>
@@ -215,8 +228,10 @@ const WarmEditorialTemplate = ({ data, pageSize = 'A4' }) => {
       {safeData.chapters.map((chapter, chapterIndex) => (
         <Page key={chapterIndex} size={pdfPageSize} style={styles.chapterPage}>
           <View style={styles.chapterHeader}>
-            <Text style={styles.chapterNumber}>Chapter {chapter?.chapterNumber || chapterIndex + 1}</Text>
-            <Text style={styles.chapterTitle}>{chapter?.chapterTitle || `Chapter ${chapterIndex + 1}`}</Text>
+            {getChapterHeader(chapter, chapterIndex).label ? (
+              <Text style={styles.chapterNumber}>{getChapterHeader(chapter, chapterIndex).label}</Text>
+            ) : null}
+            <Text style={styles.chapterTitle}>{getChapterHeader(chapter, chapterIndex).title}</Text>
           </View>
           
           {chapter?.sections?.map((section, sectionIndex) => (

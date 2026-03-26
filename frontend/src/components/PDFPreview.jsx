@@ -1,9 +1,9 @@
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { PDFViewer } from '@react-pdf/renderer';
 import DarkProTemplate from '../templates/DarkProTemplate';
 import WarmEditorialTemplate from '../templates/WarmEditorialTemplate';
 import CleanBlueTemplate from '../templates/CleanBlueTemplate';
-import { pageSizes } from './CustomizePanel';
+import { pageSizes } from '../lib/constants';
 
 const PDFPreview = ({ 
   bookData, 
@@ -12,7 +12,6 @@ const PDFPreview = ({
   isGenerating 
 }) => {
   const [showFullscreen, setShowFullscreen] = useState(false);
-  const [pdfError, setPdfError] = useState(null);
 
   // Get the page size dimensions
   const pdfPageSize = useMemo(() => {
@@ -21,27 +20,26 @@ const PDFPreview = ({
   }, [pageSizeId]);
 
   // Create the PDF document
-  const pdfDocument = useMemo(() => {
-    if (!bookData) return null;
-    
-    setPdfError(null);
-    
-    try {
-      switch (templateId) {
-        case 'darkPro':
-          return <DarkProTemplate data={bookData} pageSize={pdfPageSize} />;
-        case 'warmEditorial':
-          return <WarmEditorialTemplate data={bookData} pageSize={pdfPageSize} />;
-        case 'cleanBlue':
-          return <CleanBlueTemplate data={bookData} pageSize={pdfPageSize} />;
-        default:
-          return <DarkProTemplate data={bookData} pageSize={pdfPageSize} />;
-      }
-    } catch (err) {
-      console.error('PDF Generation Error:', err);
-      setPdfError(err.message);
-      return null;
+  const { doc: pdfDocument, error: pdfError } = useMemo(() => {
+    if (!bookData) {
+      return { doc: null, error: null };
     }
+    
+    let docObj;
+    switch (templateId) {
+      case 'darkPro':
+        docObj = <DarkProTemplate data={bookData} pageSize={pdfPageSize} />;
+        break;
+      case 'warmEditorial':
+        docObj = <WarmEditorialTemplate data={bookData} pageSize={pdfPageSize} />;
+        break;
+      case 'cleanBlue':
+        docObj = <CleanBlueTemplate data={bookData} pageSize={pdfPageSize} />;
+        break;
+      default:
+        docObj = <DarkProTemplate data={bookData} pageSize={pdfPageSize} />;
+    }
+    return { doc: docObj, error: null };
   }, [bookData, templateId, pdfPageSize]);
 
   const getTemplateName = () => {

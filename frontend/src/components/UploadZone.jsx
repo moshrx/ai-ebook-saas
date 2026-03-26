@@ -1,141 +1,160 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState } from 'react';
 
-const UploadZone = ({ onTextChange, text, onFileUpload }) => {
-  const [isDragging, setIsDragging] = useState(false);
-  const [isUploading, setIsUploading] = useState(false);
-  const [activeTab, setActiveTab] = useState('paste'); // 'paste' or 'upload'
+const UploadZone = ({ onTextChange, text }) => {
+  const [showGuidelines, setShowGuidelines] = useState(false);
 
-  const handleDragOver = useCallback((e) => {
-    e.preventDefault();
-    setIsDragging(true);
-  }, []);
+  const insertExample = () => {
+    const example = `The Complete Guide to Mindful Living
 
-  const handleDragLeave = useCallback((e) => {
-    e.preventDefault();
-    setIsDragging(false);
-  }, []);
+A Practical Approach to Finding Peace in a Busy World
 
-  const handleDrop = useCallback(async (e) => {
-    e.preventDefault();
-    setIsDragging(false);
-    
-    const files = e.dataTransfer.files;
-    if (files.length > 0) {
-      await processFile(files[0]);
-    }
-  }, []);
+By Dr. Sarah Mitchell
 
-  const handleFileSelect = async (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      await processFile(file);
-    }
-  };
+Chapter 1: Understanding Mindfulness
 
-  const processFile = async (file) => {
-    const allowedTypes = [
-      'application/pdf',
-      'text/plain',
-      'application/vnd.openxmlformats-officedocument.wordprocessingml.document'
-    ];
-    
-    if (!allowedTypes.includes(file.type)) {
-      alert('Please upload a PDF, TXT, or DOCX file');
-      return;
-    }
+The Modern Challenge
 
-    setIsUploading(true);
-    
-    try {
-      await onFileUpload(file);
-    } catch (error) {
-      console.error('Upload error:', error);
-      alert('Failed to upload file. Please try again.');
-    } finally {
-      setIsUploading(false);
-    }
+In today's fast-paced world, finding moments of peace can seem impossible. We're constantly bombarded with notifications, deadlines, and endless to-do lists. This section explores why mindfulness has become essential for mental wellbeing in the 21st century.
+
+Research shows that chronic stress affects nearly 80% of adults, leading to decreased productivity, health issues, and strained relationships. Mindfulness offers a scientifically-proven way to reclaim control over our mental state.
+
+What is Mindfulness?
+
+Mindfulness is the practice of being fully present and engaged in the current moment, without judgment. It's not about emptying your mind or achieving a state of eternal calm—rather, it's about observing your thoughts and feelings with curiosity and acceptance.
+
+Key aspects of mindfulness include:
+• Paying attention to the present moment
+• Observing thoughts without getting caught up in them
+• Cultivating awareness of bodily sensations
+• Practicing non-judgmental acceptance
+
+Chapter 2: Getting Started
+
+Creating Your Practice Space
+
+Your environment plays a crucial role in developing a consistent mindfulness practice. You don't need a dedicated meditation room—just a quiet corner where you can sit comfortably without distractions.
+
+Consider these elements for your practice space:
+- A comfortable cushion or chair
+- Soft, natural lighting if possible
+- Minimal clutter and distractions
+- Maybe a plant or calming object to focus on
+
+The First Week: Building the Habit
+
+Starting small is key to building a sustainable practice. Begin with just 5 minutes daily rather than attempting hour-long sessions that quickly feel overwhelming.
+
+Day 1-2: Simply sit and observe your breath
+Day 3-4: Notice when your mind wanders and gently return focus
+Day 5-7: Begin exploring body scan techniques`;
+
+    onTextChange(example);
   };
 
   return (
     <div className="w-full">
-      {/* Tab Switcher */}
-      <div className="flex border-b border-gray-200 mb-4">
+      {/* Content Guidelines Toggle */}
+      <div className="mb-4">
         <button
-          onClick={() => setActiveTab('paste')}
-          className={`px-6 py-3 text-sm font-medium transition-colors ${
-            activeTab === 'paste'
-              ? 'text-blue-600 border-b-2 border-blue-600'
-              : 'text-gray-500 hover:text-gray-700'
-          }`}
+          onClick={() => setShowGuidelines(!showGuidelines)}
+          className="flex items-center gap-2 text-sm text-blue-600 hover:text-blue-700 font-medium"
         >
-          Paste Text
+          <svg 
+            className={`w-4 h-4 transition-transform ${showGuidelines ? 'rotate-180' : ''}`} 
+            fill="none" 
+            stroke="currentColor" 
+            viewBox="0 0 24 24"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+          </svg>
+          📖 How to Format Your Content for Best Results
         </button>
-        <button
-          onClick={() => setActiveTab('upload')}
-          className={`px-6 py-3 text-sm font-medium transition-colors ${
-            activeTab === 'upload'
-              ? 'text-blue-600 border-b-2 border-blue-600'
-              : 'text-gray-500 hover:text-gray-700'
-          }`}
-        >
-          Upload File
-        </button>
+        
+        {showGuidelines && (
+          <div className="mt-3 p-4 bg-blue-50 rounded-lg border border-blue-100 text-sm text-gray-700 space-y-3">
+            <p className="font-medium text-blue-900">Follow these guidelines to ensure your ebook looks professional:</p>
+            
+            <div className="space-y-2">
+              <div className="flex gap-2">
+                <span className="text-blue-600 font-bold">1.</span>
+                <div>
+                  <span className="font-medium">Title Format:</span> Put your main title on the first line. Add a subtitle on the next line if you have one.
+                </div>
+              </div>
+              
+              <div className="flex gap-2">
+                <span className="text-blue-600 font-bold">2.</span>
+                <div>
+                  <span className="font-medium">Author Name:</span> Include "By Author Name" after the title/subtitle.
+                </div>
+              </div>
+              
+              <div className="flex gap-2">
+                <span className="text-blue-600 font-bold">3.</span>
+                <div>
+                  <span className="font-medium">Chapter Structure:</span> Use clear chapter headers like:
+                  <ul className="list-disc ml-5 mt-1 text-gray-600">
+                    <li>"Chapter 1: Chapter Title"</li>
+                    <li>"CHAPTER ONE - Chapter Title"</li>
+                    <li>"1. Chapter Title"</li>
+                  </ul>
+                </div>
+              </div>
+              
+              <div className="flex gap-2">
+                <span className="text-blue-600 font-bold">4.</span>
+                <div>
+                  <span className="font-medium">Section Headers:</span> Use short, clear headings within chapters (5-8 words works best).
+                </div>
+              </div>
+              
+              <div className="flex gap-2">
+                <span className="text-blue-600 font-bold">5.</span>
+                <div>
+                  <span className="font-medium">Paragraphs:</span> Separate paragraphs with blank lines. Keep paragraphs focused on one idea.
+                </div>
+              </div>
+              
+              <div className="flex gap-2">
+                <span className="text-blue-600 font-bold">6.</span>
+                <div>
+                  <span className="font-medium">Lists:</span> Use bullet points (•) or dashes (-) for lists. Numbered lists work great for step-by-step instructions.
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-2 border-t border-blue-200">
+              <p className="text-xs text-blue-800">
+                <span className="font-medium">💡 Pro Tip:</span> Our AI works best with content from ChatGPT, Claude, or other AI tools that follow this structure. 
+                <button 
+                  onClick={insertExample}
+                  className="underline hover:text-blue-900 ml-1"
+                >
+                  Click here to see an example
+                </button>
+              </p>
+            </div>
+          </div>
+        )}
       </div>
 
-      {activeTab === 'paste' ? (
-        <div className="space-y-3">
-          <textarea
-            value={text}
-            onChange={(e) => onTextChange(e.target.value)}
-            placeholder="Paste your AI-generated text here...&#10;&#10;Example:&#10;Chapter 1: Introduction&#10;&#10;This is the content of your ebook. You can paste text from ChatGPT, Claude, or any other AI tool.&#10;&#10;The app will automatically detect structure and format it beautifully."
-            className="w-full h-64 p-4 border border-gray-200 rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm leading-relaxed"
-          />
-          <p className="text-xs text-gray-500">
-            Tip: For best results, paste text with clear chapter headings and section breaks.
-          </p>
-        </div>
-      ) : (
-        <div
-          onDragOver={handleDragOver}
-          onDragLeave={handleDragLeave}
-          onDrop={handleDrop}
-          className={`relative border-2 border-dashed rounded-lg p-12 text-center transition-colors ${
-            isDragging
-              ? 'border-blue-500 bg-blue-50'
-              : 'border-gray-300 hover:border-gray-400'
-          }`}
-        >
-          <input
-            type="file"
-            accept=".pdf,.txt,.docx"
-            onChange={handleFileSelect}
-            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-          />
-          
-          {isUploading ? (
-            <div className="space-y-3">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-600 mx-auto"></div>
-              <p className="text-sm text-gray-600">Uploading and extracting text...</p>
-            </div>
-          ) : (
-            <div className="space-y-3">
-              <div className="mx-auto w-12 h-12 text-gray-400">
-                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-                </svg>
-              </div>
-              <div>
-                <p className="text-sm font-medium text-gray-900">
-                  Drop your file here, or click to browse
-                </p>
-                <p className="text-xs text-gray-500 mt-1">
-                  Supports PDF, TXT, and DOCX files
-                </p>
-              </div>
-            </div>
-          )}
-        </div>
-      )}
+      <div className="space-y-3">
+        <textarea
+          value={text}
+          onChange={(e) => onTextChange(e.target.value)}
+          placeholder="Paste your AI-generated text here...&#10;&#10;Tip: Structure your content with clear chapter headings for the best formatting results.&#10;&#10;Example:&#10;Chapter 1: Introduction&#10;&#10;This is the content of your ebook.&#10;&#10;Chapter 2: Next Topic&#10;&#10;More content here..."
+          className="w-full h-64 p-4 border border-gray-200 rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm leading-relaxed"
+        />
+        <p className="text-xs text-gray-500">
+          💡 <span className="font-medium">Tip:</span> For best results, paste text with clear chapter headings and section breaks. 
+          <button 
+            onClick={insertExample}
+            className="text-blue-600 hover:text-blue-700 underline ml-1"
+          >
+            Insert example
+          </button>
+        </p>
+      </div>
     </div>
   );
 };

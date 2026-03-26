@@ -19,7 +19,7 @@ const getPageSize = (pageSize) => {
   return [width, height];
 };
 
-const createStyles = (pageSize) => StyleSheet.create({
+const createStyles = () => StyleSheet.create({
   // Cover Page
   coverPage: {
     backgroundColor: '#1a1a2e',
@@ -155,8 +155,22 @@ const createStyles = (pageSize) => StyleSheet.create({
 });
 
 const DarkProTemplate = ({ data, pageSize = 'A4' }) => {
-  const styles = createStyles(pageSize);
+  const styles = createStyles();
   const pdfPageSize = getPageSize(pageSize);
+  const getChapterHeader = (chapter, index) => {
+    if (chapter?.chapterNumber <= 0) {
+      return { label: '', title: chapter?.chapterTitle || `Chapter ${index + 1}` };
+    }
+    return {
+      label: `Chapter ${chapter?.chapterNumber || index + 1}`,
+      title: chapter?.chapterTitle || `Chapter ${index + 1}`
+    };
+  };
+  const formatTocNumber = (chapter, index) => {
+    if (chapter?.chapterNumber <= 0) return '';
+    const num = chapter?.chapterNumber || index + 1;
+    return String(num).padStart(2, '0');
+  };
   
   // Calculate approximate page numbers for TOC
   const getChapterPageNumber = (chapterIndex) => {
@@ -194,7 +208,7 @@ const DarkProTemplate = ({ data, pageSize = 'A4' }) => {
         <View style={styles.tocContent}>
           {safeData.chapters.map((chapter, index) => (
             <View key={index} style={styles.tocItem}>
-              <Text style={styles.tocNumber}>{String(chapter?.chapterNumber || index + 1).padStart(2, '0')}</Text>
+              <Text style={styles.tocNumber}>{formatTocNumber(chapter, index)}</Text>
               <Text style={styles.tocTitle}>{chapter?.chapterTitle || `Chapter ${index + 1}`}</Text>
               <Text style={styles.tocPageNum}>{getChapterPageNumber(index)}</Text>
             </View>
@@ -206,8 +220,10 @@ const DarkProTemplate = ({ data, pageSize = 'A4' }) => {
       {safeData.chapters.map((chapter, chapterIndex) => (
         <Page key={chapterIndex} size={pdfPageSize} style={styles.chapterPage}>
           <View style={styles.chapterHeader}>
-            <Text style={styles.chapterNumber}>Chapter {chapter?.chapterNumber || chapterIndex + 1}</Text>
-            <Text style={styles.chapterTitle}>{chapter?.chapterTitle || `Chapter ${chapterIndex + 1}`}</Text>
+            {getChapterHeader(chapter, chapterIndex).label ? (
+              <Text style={styles.chapterNumber}>{getChapterHeader(chapter, chapterIndex).label}</Text>
+            ) : null}
+            <Text style={styles.chapterTitle}>{getChapterHeader(chapter, chapterIndex).title}</Text>
           </View>
           <View style={styles.chapterBody}>
             {chapter?.sections?.map((section, sectionIndex) => (

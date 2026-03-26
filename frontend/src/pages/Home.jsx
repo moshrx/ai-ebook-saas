@@ -1,16 +1,17 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState } from 'react';
 import UploadZone from '../components/UploadZone';
 import TemplatePicker from '../components/TemplatePicker';
 import CustomizePanel from '../components/CustomizePanel';
 import PDFPreview from '../components/PDFPreview';
 import DownloadButton from '../components/DownloadButton';
-import { dummyBookData } from '../lib/dummyData';
+import { normalizeBookData } from '../lib/normalizeBookData';
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3001';
 
 import Header from '../components/layout/Header';
+import { Link } from 'react-router-dom';
 
-const Home = ({ onBackToHome }) => {
+const Home = () => {
   // Input state
   const [text, setText] = useState('');
   const [isParsing, setIsParsing] = useState(false);
@@ -23,10 +24,9 @@ const Home = ({ onBackToHome }) => {
 
   // Book data state
   const [bookData, setBookData] = useState(null);
-  const [useDummyData, setUseDummyData] = useState(false);
 
   // Handle text changes
-  const handleTextChange = useCallback((newText) => {
+  const handleTextChange = (newText) => {
     setText(newText);
     setParseError(null);
     
@@ -39,11 +39,10 @@ const Home = ({ onBackToHome }) => {
     } else if (newText.trim().length === 0) {
       setBookData(null);
     }
-  }, []);
+  };
 
   // Parse text via API
   const parseText = async (textToParse) => {
-    if (useDummyData) return;
     
     setIsParsing(true);
     setParseError(null);
@@ -62,65 +61,14 @@ const Home = ({ onBackToHome }) => {
       }
 
       const data = await response.json();
-      setBookData(data);
+      setBookData(normalizeBookData(data, textToParse));
     } catch (error) {
       console.error('Parse error:', error);
       setParseError('Failed to parse text. Using basic formatting.');
       // Fallback: create basic structure from text
-      setBookData({
-        title: textToParse.split('\n')[0].substring(0, 50) || 'Untitled',
-        subtitle: '',
-        author: 'Unknown',
-        chapters: [{
-          chapterNumber: 1,
-          chapterTitle: 'Content',
-          sections: [{
-            sectionTitle: null,
-            content: textToParse
-          }]
-        }]
-      });
+      setBookData(normalizeBookData(null, textToParse));
     } finally {
       setIsParsing(false);
-    }
-  };
-
-  // Handle file upload
-  const handleFileUpload = async (file) => {
-    setParseError(null);
-    
-    const formData = new FormData();
-    formData.append('file', file);
-
-    try {
-      const response = await fetch(`${API_URL}/api/upload`, {
-        method: 'POST',
-        body: formData,
-      });
-
-      if (!response.ok) {
-        throw new Error('Failed to upload file');
-      }
-
-      const data = await response.json();
-      setText(data.text);
-      await parseText(data.text);
-    } catch (error) {
-      console.error('Upload error:', error);
-      setParseError('Failed to upload file. Please try again.');
-      throw error;
-    }
-  };
-
-  // Toggle dummy data for preview
-  const toggleDummyData = () => {
-    if (useDummyData) {
-      setUseDummyData(false);
-      setBookData(text ? { /* current parsed data */ } : null);
-      if (text) parseText(text);
-    } else {
-      setUseDummyData(true);
-      setBookData(dummyBookData);
     }
   };
 
@@ -142,7 +90,6 @@ const Home = ({ onBackToHome }) => {
               <UploadZone 
                 text={text}
                 onTextChange={handleTextChange}
-                onFileUpload={handleFileUpload}
               />
               {parseError && (
                 <p className="mt-3 text-sm text-amber-600 flex items-center gap-2">

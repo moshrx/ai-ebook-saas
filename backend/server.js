@@ -46,6 +46,53 @@ const upload = multer({
 // Initialize Gemini client
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 
+const normalizeBookData = (data, originalText = '') => {
+  const sourceText = typeof originalText === 'string' ? originalText : '';
+  const fallbackTitle = sourceText.split('\n')[0]?.trim() || 'Untitled Document';
+
+  const safeChapters = Array.isArray(data?.chapters) ? data.chapters : [];
+  const normalizedChapters = safeChapters
+    .map((chapter, index) => {
+      const safeSections = Array.isArray(chapter?.sections) ? chapter.sections : [];
+      const normalizedSections = safeSections
+        .map((section) => ({
+          sectionTitle: section?.sectionTitle ? String(section.sectionTitle) : null,
+          content: section?.content ? String(section.content) : ''
+        }))
+        .filter((section) => section.content.trim().length > 0 || section.sectionTitle);
+
+      return {
+        chapterNumber: Number.isFinite(chapter?.chapterNumber)
+          ? chapter.chapterNumber
+          : index + 1,
+        chapterTitle: chapter?.chapterTitle
+          ? String(chapter.chapterTitle)
+          : `Chapter ${index + 1}`,
+        sections: normalizedSections
+      };
+    })
+    .filter((chapter) => chapter.sections.length > 0);
+
+  const chaptersFinal =
+    normalizedChapters.length > 0
+      ? normalizedChapters
+      : [{
+          chapterNumber: 1,
+          chapterTitle: 'Main Content',
+          sections: [{
+            sectionTitle: null,
+            content: sourceText
+          }]
+        }];
+
+  return {
+    title: data?.title ? String(data.title) : fallbackTitle,
+    subtitle: data?.subtitle ? String(data.subtitle) : '',
+    author: data?.author ? String(data.author) : 'Unknown',
+    chapters: chaptersFinal
+  };
+};
+
 // Parse text using Gemini API
 app.post('/api/parse', async (req, res) => {
   try {
@@ -59,7 +106,7 @@ app.post('/api/parse', async (req, res) => {
       // Fallback to mock parsing if no API key
       console.log('No Gemini API key found, using mock parser');
       const mockResult = mockParseText(text);
-      return res.json(mockResult);
+      return res.json(normalizeBookData(mockResult, text));
     }
 
     const model = genAI.getGenerativeModel({ model: 'gemini-2.5-flash' });
@@ -95,8 +142,15 @@ Rules:
 Text to parse:
 ${text.substring(0, 30000)}`; // Limit text length for Gemini
 
-    const result = await model.generateContent(prompt);
-    const content = result.response.text();
+    let content = '';
+    try {
+      const result = await model.generateContent(prompt);
+      content = result.response.text();
+    } catch (genError) {
+      console.error('Gemini API error, falling back to mock parser:', genError?.message || genError);
+      const fallback = normalizeBookData(mockParseText(text), text);
+      return res.json(fallback);
+    }
 
     // Parse the response
     let parsedData;
@@ -113,7 +167,7 @@ ${text.substring(0, 30000)}`; // Limit text length for Gemini
       parsedData = mockParseText(text);
     }
 
-    res.json(parsedData);
+    res.json(normalizeBookData(parsedData, text));
   } catch (error) {
     console.error('Error parsing text:', error);
     res.status(500).json({ 
@@ -184,69 +238,342 @@ app.get('/api/health', (req, res) => {
 
 // Mock parser for testing without API key
 function mockParseText(text) {
-  // Simple heuristic parsing
-  const lines = text.split('\n').filter(line => line.trim());
-  
-  // Try to extract title from first line
-  const title = lines[0]?.trim() || 'Untitled Document';
-  
-  // Simple chapter detection (look for "Chapter" or numbers)
-  const chapters = [];
-  let currentChapter = null;
-  let chapterNum = 0;
-  
-  lines.slice(1).forEach(line => {
-    const trimmed = line.trim();
-    
-    // Detect chapter headers
-    if (/^(Chapter\s+\d+|\d+\.|CHAPTER\s+\d+)/i.test(trimmed) || 
-        (trimmed.length < 100 && trimmed.endsWith(':')) ||
-        (trimmed.length > 0 && trimmed.length < 80 && /^[A-Z]/.test(trimmed) && !trimmed.endsWith('.'))) {
-      
-      if (currentChapter) {
-        chapters.push(currentChapter);
+  const rawLines = String(text || '').split(/\r?\n/);
+  const trimmedLines = rawLines.map((line) => line.trim());
+  const normalizeLine = (line) => line.replace(/\s+/g, ' ').trim();
+  const compactLine = (line) => line.replace(/\s+/g, '').trim();
+
+  const isHeading = (line) => {
+    if (!line) return false;
+    const compact = compactLine(line);
+    if (compact === 'BYUNKNOWN') return false;
+    if (/^chapter\d+$/i.test(compact)) return false;
+    if (line.length > 120) return false;
+    if (/^chapter\s+\d+/i.test(line)) return false;
+    if (/^contents$/i.test(line)) return false;
+    if (/^by\s+/i.test(line)) return false;
+    if (/^[\d\.\-]+$/.test(line)) return false;
+    if (line.endsWith('.')) return false;
+    return true;
+  };
+
+  const isSectionHeading = (line) => {
+    if (!line) return false;
+    const compact = compactLine(line);
+    if (compact === 'BYUNKNOWN') return false;
+    if (/^chapter\d+$/i.test(compact)) return false;
+    if (line.length > 90) return false;
+    if (/^chapter\s+\d+/i.test(line)) return false;
+    if (/^(by|contents)$/i.test(line)) return false;
+    if (/^[\-\u2022]/.test(line)) return false;
+    if (line.endsWith('.')) return false;
+    const wordCount = line.split(/\s+/).filter(Boolean).length;
+    if (wordCount > 8) return false;
+    return true;
+  };
+
+  let title = '';
+  let subtitle = '';
+  let author = 'Unknown';
+  let titleFromLabel = false;
+  let subtitleFromLabel = false;
+  const headerLineIndexes = new Set();
+
+  const headerScanLimit = Math.min(trimmedLines.length, 12);
+  for (let i = 0; i < headerScanLimit; i++) {
+    const line = normalizeLine(trimmedLines[i]);
+    const compact = compactLine(trimmedLines[i]);
+    if (!line) continue;
+    if (compact === 'BYUNKNOWN') continue;
+
+    const titleMatch = line.match(/^title\s*:\s*(.+)$/i);
+    if (titleMatch && !title) {
+      title = titleMatch[1].trim();
+      titleFromLabel = true;
+      headerLineIndexes.add(i);
+      continue;
+    }
+
+    const subtitleMatch = line.match(/^subtitle\s*:\s*(.+)$/i);
+    if (subtitleMatch && !subtitle) {
+      subtitle = subtitleMatch[1].trim();
+      subtitleFromLabel = true;
+      headerLineIndexes.add(i);
+      continue;
+    }
+
+    const authorMatch = line.match(/^author\s*:\s*(.+)$/i);
+    if (authorMatch) {
+      const candidate = authorMatch[1].trim();
+      if (candidate.length >= 2) {
+        author = candidate;
+        headerLineIndexes.add(i);
       }
-      
-      chapterNum++;
-      currentChapter = {
-        chapterNumber: chapterNum,
-        chapterTitle: trimmed.replace(/^(Chapter\s+\d+[\s:\-]+|\d+[\.\s]+)/i, '').replace(/:$/, ''),
-        sections: [{
-          sectionTitle: null,
-          content: ''
-        }]
-      };
-    } else if (currentChapter) {
-      // Add content to current chapter
-      const lastSection = currentChapter.sections[currentChapter.sections.length - 1];
-      if (lastSection.content) {
-        lastSection.content += '\n\n' + trimmed;
-      } else {
-        lastSection.content = trimmed;
+      continue;
+    }
+
+    if (/^by\s+/i.test(line)) {
+      const candidate = line.replace(/^by\s+/i, '').trim();
+      if (candidate.length >= 2) {
+        author = candidate;
+        headerLineIndexes.add(i);
+      }
+      continue;
+    }
+
+    if (!title && isHeading(line)) {
+      title = line;
+      headerLineIndexes.add(i);
+      continue;
+    }
+
+    if (!titleFromLabel && title && !subtitle && isHeading(line)) {
+      subtitle = line;
+      headerLineIndexes.add(i);
+      continue;
+    }
+  }
+
+  const firstChapterIndex = trimmedLines.findIndex((line) => {
+    const normalized = normalizeLine(line);
+    if (!normalized) return false;
+    if (/^chapter\s*\d+\s*[:\-]\s*\S+/i.test(normalized)) return true;
+    return false;
+  });
+
+  if (author === 'Unknown') {
+    for (let i = 0; i < trimmedLines.length; i++) {
+      if (firstChapterIndex !== -1 && i >= firstChapterIndex) break;
+      const line = normalizeLine(trimmedLines[i]);
+      const compact = compactLine(trimmedLines[i]);
+      if (compact === 'BYUNKNOWN') continue;
+      const authorMatch = line.match(/^author\s*:\s*(.+)$/i);
+      if (authorMatch) {
+        const candidate = authorMatch[1].trim();
+        if (candidate.length >= 2) {
+          author = candidate;
+          headerLineIndexes.add(i);
+          break;
+        }
+      }
+      if (/^by\s+/i.test(line)) {
+        const candidate = line.replace(/^by\s+/i, '').trim();
+        if (candidate.length >= 2) {
+          author = candidate;
+          headerLineIndexes.add(i);
+        }
+        break;
       }
     }
-  });
-  
+  }
+
+  if (!titleFromLabel && title && subtitle) {
+    const titleEndsWithJoiner = /\b(to|of|the|a|an|and|for|in|on|with)$/i.test(title);
+    const subtitleWordCount = subtitle.split(/\s+/).length;
+    if (titleEndsWithJoiner && subtitleWordCount <= 3) {
+      title = `${title} ${subtitle}`.trim();
+      subtitle = '';
+
+      for (let i = 0; i < trimmedLines.length; i++) {
+        if (firstChapterIndex !== -1 && i >= firstChapterIndex) break;
+        if (headerLineIndexes.has(i)) continue;
+        const line = normalizeLine(trimmedLines[i]);
+        if (compactLine(line) === 'BYUNKNOWN') continue;
+        if (isHeading(line) && !/^main content$/i.test(line)) {
+          if (line.toLowerCase() === title.toLowerCase()) continue;
+          subtitle = line;
+          headerLineIndexes.add(i);
+          break;
+        }
+      }
+    }
+  }
+
+  if (!subtitleFromLabel && !titleFromLabel && (!subtitle || /^main content$/i.test(subtitle))) {
+    let candidate = '';
+    for (let i = 0; i < trimmedLines.length; i++) {
+      if (firstChapterIndex !== -1 && i >= firstChapterIndex) break;
+      if (headerLineIndexes.has(i)) continue;
+      const line = normalizeLine(trimmedLines[i]);
+      if (!line) continue;
+      if (compactLine(line) === 'BYUNKNOWN') continue;
+      if (!isHeading(line)) continue;
+      if (/^main content$/i.test(line)) continue;
+      if (line.toLowerCase() === title.toLowerCase()) continue;
+      if (!candidate) candidate = line;
+      if (line.split(/\s+/).length >= 4) {
+        candidate = line;
+        break;
+      }
+    }
+    if (candidate) {
+      subtitle = candidate;
+    }
+  }
+
+  if (subtitle && subtitle.trim().toLowerCase() === title.trim().toLowerCase()) {
+    subtitle = '';
+  }
+
+  if (!title) {
+    const firstNonEmpty = trimmedLines.find((line) => line.length > 0);
+    title = firstNonEmpty || 'Untitled Document';
+  }
+
+  const chapters = [];
+  let currentChapter = null;
+  let currentSection = null;
+  let chapterNum = 0;
+
+  const startChapter = (num, chapterTitle) => {
+    if (currentChapter && currentSection && currentSection.content.trim()) {
+      currentChapter.sections.push(currentSection);
+    }
+    if (currentChapter) {
+      chapters.push(currentChapter);
+    }
+    currentChapter = {
+      chapterNumber: num,
+      chapterTitle: chapterTitle || `Chapter ${num}`,
+      sections: []
+    };
+    currentSection = null;
+  };
+
+  const ensureChapter = () => {
+    if (!currentChapter) {
+      chapterNum += 1;
+      currentChapter = {
+        chapterNumber: chapterNum,
+        chapterTitle: 'Main Content',
+        sections: []
+      };
+    }
+  };
+
+  const startSection = (sectionTitle = null) => {
+    if (currentSection && currentSection.content.trim()) {
+      currentChapter.sections.push(currentSection);
+    }
+    currentSection = {
+      sectionTitle,
+      content: ''
+    };
+  };
+
+  let seenContents = false;
+  let seenFirstChapter = false;
+
+  for (let i = 0; i < rawLines.length; i++) {
+    if (headerLineIndexes.has(i)) continue;
+
+    const rawLine = rawLines[i];
+    const line = normalizeLine(rawLine);
+    const compact = compactLine(rawLine);
+
+    if (!line) {
+      if (currentSection && currentSection.content.trim()) {
+        currentSection.content += '\n\n';
+      }
+      continue;
+    }
+
+    if (/^contents$/i.test(line)) {
+      seenContents = true;
+      continue;
+    }
+
+    if (/^byunknown$/i.test(compact)) {
+      continue;
+    }
+
+    if (/^\d+$/.test(compact)) {
+      if (seenContents && !seenFirstChapter) continue;
+    }
+
+    const chapterMatch = line.match(/^chapter\s*(\d+)\s*[:\-]?\s*(.*)$/i);
+    const compactChapterMatch = chapterMatch ? null : compact.match(/^chapter(\d+)(.*)$/i);
+    if (chapterMatch) {
+      const num = parseInt(chapterMatch[1], 10) || (chapterNum + 1);
+      chapterNum = num;
+      const chapterTitle = (chapterMatch[2] || '').replace(/^\W+/, '').trim();
+      if (seenContents && !seenFirstChapter && !chapterTitle) {
+        continue;
+      }
+      startChapter(num, chapterTitle || `Chapter ${num}`);
+      seenFirstChapter = true;
+      continue;
+    }
+    if (compactChapterMatch) {
+      const num = parseInt(compactChapterMatch[1], 10) || (chapterNum + 1);
+      chapterNum = num;
+      if (seenContents && !seenFirstChapter) {
+        continue;
+      }
+      startChapter(num, `Chapter ${num}`);
+      seenFirstChapter = true;
+      continue;
+    }
+
+    if (seenContents && !seenFirstChapter) {
+      if (line.length < 60) continue;
+    }
+
+    if (!currentChapter && !seenFirstChapter && /^(introduction|foreword|preface|prologue)$/i.test(line)) {
+      startChapter(0, line);
+      seenFirstChapter = true;
+      continue;
+    }
+
+    if (!currentChapter && !seenFirstChapter && isSectionHeading(line) && !/^main content$/i.test(line)) {
+      chapterNum += 1;
+      startChapter(chapterNum, line);
+      seenFirstChapter = true;
+      continue;
+    }
+
+    ensureChapter();
+
+    if (isSectionHeading(line) && currentSection && currentSection.content.trim()) {
+      startSection(line);
+      continue;
+    }
+
+    if (!currentSection) {
+      startSection(null);
+    }
+
+    if (currentSection.content.endsWith('\n\n') || currentSection.content.length === 0) {
+      currentSection.content += line;
+    } else if (/^[\-\u2022]/.test(line)) {
+      currentSection.content += `\n${line}`;
+    } else {
+      currentSection.content += ` ${line}`;
+    }
+  }
+
   if (currentChapter) {
+    if (currentSection && currentSection.content.trim()) {
+      currentChapter.sections.push(currentSection);
+    }
     chapters.push(currentChapter);
   }
-  
-  // If no chapters detected, create a single chapter with all content
+
   if (chapters.length === 0) {
     chapters.push({
       chapterNumber: 1,
       chapterTitle: 'Main Content',
       sections: [{
         sectionTitle: null,
-        content: text
+        content: String(text || '')
       }]
     });
   }
-  
+
   return {
     title,
-    subtitle: '',
-    author: 'Unknown',
+    subtitle,
+    author,
     chapters
   };
 }
@@ -260,7 +587,11 @@ app.use((err, req, res, next) => {
   });
 });
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-  console.log(`Gemini API Key configured: ${process.env.GEMINI_API_KEY ? 'Yes' : 'No (using mock parser)'}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+    console.log(`Gemini API Key configured: ${process.env.GEMINI_API_KEY ? 'Yes' : 'No (using mock parser)'}`);
+  });
+}
+
+module.exports = { app, normalizeBookData, mockParseText };

@@ -3,7 +3,7 @@ import { PDFDownloadLink } from '@react-pdf/renderer';
 import DarkProTemplate from '../templates/DarkProTemplate';
 import WarmEditorialTemplate from '../templates/WarmEditorialTemplate';
 import CleanBlueTemplate from '../templates/CleanBlueTemplate';
-import { pageSizes } from './CustomizePanel';
+import { pageSizes } from '../lib/constants';
 
 const DownloadButton = ({ 
   bookData, 

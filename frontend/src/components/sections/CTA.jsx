@@ -1,4 +1,6 @@
-const CTA = ({ onStartCreating }) => {
+import { Link } from 'react-router-dom';
+
+const CTA = () => {
   return (
     <section className="py-32 bg-gray-900 relative overflow-hidden">
       {/* Background Effects */}
@@ -21,8 +23,8 @@ const CTA = ({ onStartCreating }) => {
         </p>
 
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <button
-            onClick={onStartCreating}
+          <Link
+            to="/app"
             className="group px-8 py-4 text-lg font-semibold text-gray-900 bg-white rounded-2xl shadow-xl hover:shadow-2xl hover:scale-105 transition-all duration-300 flex items-center gap-3"
           >
             Start Creating Free
@@ -34,7 +36,7 @@ const CTA = ({ onStartCreating }) => {
             >
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
-          </button>
+          </Link>
           <span className="text-gray-500 text-sm">No credit card required</span>
         </div>
 

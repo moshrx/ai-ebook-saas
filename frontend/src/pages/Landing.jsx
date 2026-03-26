@@ -6,16 +6,16 @@ import Features from '../components/sections/Features';
 import Templates from '../components/sections/Templates';
 import CTA from '../components/sections/CTA';
 
-const Landing = ({ onStartCreating }) => {
+const Landing = () => {
   return (
     <div className="min-h-screen bg-white">
-      <Header onStartCreating={onStartCreating} />
+      <Header />
       <main>
-        <Hero onStartCreating={onStartCreating} />
+        <Hero />
         <HowItWorks />
         <Features />
         <Templates />
-        <CTA onStartCreating={onStartCreating} />
+        <CTA />
       </main>
       <Footer />
     </div>

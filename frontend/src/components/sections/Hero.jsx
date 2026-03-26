@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 
-const Hero = ({ onStartCreating }) => {
+const Hero = () => {
   const canvasRef = useRef(null);
 
   // Animated gradient background
@@ -118,8 +119,8 @@ const Hero = ({ onStartCreating }) => {
 
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
-          <button
-            onClick={onStartCreating}
+          <Link
+            to="/app"
             className="group px-8 py-4 text-lg font-semibold text-white bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500 rounded-2xl shadow-xl shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-105 transition-all duration-300 flex items-center gap-3"
           >
             Start Creating Free
@@ -131,7 +132,7 @@ const Hero = ({ onStartCreating }) => {
             >
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
             </svg>
-          </button>
+          </Link>
           <button
             onClick={() => document.getElementById('how-it-works')?.scrollIntoView({ behavior: 'smooth' })}
             className="px-8 py-4 text-lg font-semibold text-gray-700 bg-white border-2 border-gray-200 rounded-2xl hover:border-gray-300 hover:bg-gray-50 transition-all duration-300"
