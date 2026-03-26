@@ -84,7 +84,7 @@ const Hero = () => {
 
       {/* Floating Elements */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-10 w-72 h-72 bg-indigo-500/10 rounded-full blur-3xl animate-pulse" />
+        <div className="absolute top-1/4 left-10 w-72 h-72 bg-violet-500/10 rounded-full blur-3xl animate-pulse" />
         <div className="absolute bottom-1/4 right-10 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-violet-500/5 rounded-full blur-3xl" />
       </div>
@@ -94,8 +94,8 @@ const Hero = () => {
         {/* Badge */}
         <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/80 backdrop-blur-sm border border-gray-200 shadow-sm mb-8">
           <span className="flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-2 w-2 rounded-full bg-indigo-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+            <span className="animate-ping absolute inline-flex h-2 w-2 rounded-full bg-violet-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-violet-600"></span>
           </span>
           <span className="text-sm font-medium text-gray-600">AI-Powered Ebook Generation</span>
         </div>
@@ -106,7 +106,7 @@ const Hero = () => {
             Transform Ideas Into
           </span>
           <br />
-          <span className="bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 bg-clip-text text-transparent">
             Professional Ebooks
           </span>
         </h1>
@@ -121,7 +121,7 @@ const Hero = () => {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
           <Link
             to="/app"
-            className="group px-8 py-4 text-lg font-semibold text-white bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500 rounded-2xl shadow-xl shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-105 transition-all duration-300 flex items-center gap-3"
+            className="group px-8 py-4 text-lg font-semibold text-white bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-600 rounded-2xl shadow-xl shadow-violet-500/25 hover:shadow-violet-500/40 hover:scale-105 transition-all duration-300 flex items-center gap-3"
           >
             Start Creating Free
             <svg 
@@ -176,9 +176,9 @@ const Hero = () => {
                   <div className="h-4 w-4/6 bg-gray-100 rounded" />
                   <div className="h-4 w-full bg-gray-100 rounded" />
                   <div className="h-4 w-3/4 bg-gray-100 rounded" />
-                  <div className="mt-6 p-4 bg-indigo-50 rounded-xl border border-indigo-100">
-                    <div className="h-3 w-1/2 bg-indigo-200 rounded mb-2" />
-                    <div className="h-3 w-full bg-indigo-100 rounded" />
+                  <div className="mt-6 p-4 bg-violet-50 rounded-xl border border-violet-200">
+                    <div className="h-3 w-1/2 bg-violet-200 rounded mb-2" />
+                    <div className="h-3 w-full bg-violet-100 rounded" />
                   </div>
                 </div>
                 {/* Right: Preview */}

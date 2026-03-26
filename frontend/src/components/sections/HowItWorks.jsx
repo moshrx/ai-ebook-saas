@@ -71,13 +71,13 @@ const HowItWorks = () => {
     <section id="how-it-works" ref={sectionRef} className="py-32 bg-white relative overflow-hidden">
       {/* Background Decorations */}
       <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-gray-200 to-transparent" />
-      <div className="absolute top-20 right-0 w-96 h-96 bg-gradient-to-br from-indigo-100/50 to-purple-100/50 rounded-full blur-3xl" />
+      <div className="absolute top-20 right-0 w-96 h-96 bg-gradient-to-br from-violet-100/50 to-purple-100/50 rounded-full blur-3xl" />
       <div className="absolute bottom-20 left-0 w-96 h-96 bg-gradient-to-br from-blue-100/50 to-cyan-100/50 rounded-full blur-3xl" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
         {/* Section Header */}
         <div className="text-center mb-20">
-          <span className="inline-block px-4 py-1.5 rounded-full bg-indigo-50 text-indigo-600 text-sm font-semibold mb-4">
+          <span className="inline-block px-4 py-1.5 rounded-full bg-violet-50 text-violet-700 text-sm font-semibold mb-4">
             Simple Process
           </span>
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">
@@ -99,7 +99,7 @@ const HowItWorks = () => {
                 onClick={() => setActiveStep(index)}
                 className={`group cursor-pointer p-6 rounded-2xl border-2 transition-all duration-300 ${
                   activeStep === index
-                    ? 'bg-white border-indigo-500 shadow-xl shadow-indigo-500/10'
+                    ? 'bg-white border-violet-600 shadow-xl shadow-violet-500/10'
                     : 'bg-gray-50/50 border-transparent hover:bg-white hover:border-gray-200 hover:shadow-lg'
                 }`}
               >
@@ -112,7 +112,7 @@ const HowItWorks = () => {
                   {/* Content */}
                   <div className="flex-1">
                     <div className="flex items-center gap-3 mb-2">
-                      <span className={`text-sm font-bold ${activeStep === index ? 'text-indigo-500' : 'text-gray-400'}`}>
+                      <span className={`text-sm font-bold ${activeStep === index ? 'text-violet-700' : 'text-gray-400'}`}>
                         {step.number}
                       </span>
                       <h3 className="text-xl font-bold text-gray-900">
@@ -130,7 +130,7 @@ const HowItWorks = () => {
                           key={feature}
                           className={`text-xs font-medium px-3 py-1 rounded-full transition-colors ${
                             activeStep === index
-                              ? 'bg-indigo-50 text-indigo-600'
+                              ? 'bg-violet-50 text-violet-700'
                               : 'bg-gray-100 text-gray-600'
                           }`}
                         >
@@ -144,7 +144,7 @@ const HowItWorks = () => {
                   <div className={`flex-shrink-0 self-center transition-all duration-300 ${
                     activeStep === index ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2'
                   }`}>
-                    <svg className="w-6 h-6 text-indigo-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-6 h-6 text-violet-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                     </svg>
                   </div>
@@ -179,8 +179,8 @@ const HowItWorks = () => {
                     {activeStep === 0 && (
                       <>
                         <div className="border-2 border-dashed border-gray-600 rounded-xl p-8 text-center">
-                          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-indigo-500/20 flex items-center justify-center">
-                            <svg className="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-violet-500/20 flex items-center justify-center">
+                            <svg className="w-8 h-8 text-violet-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
                             </svg>
                           </div>
@@ -199,7 +199,7 @@ const HowItWorks = () => {
                         {[1, 2, 3, 4].map((i) => (
                           <div
                             key={i}
-                            className={`aspect-square rounded-xl ${i === 1 ? 'ring-2 ring-indigo-500' : ''} bg-gray-800 p-3`}
+                            className={`aspect-square rounded-xl ${i === 1 ? 'ring-2 ring-violet-600' : ''} bg-gray-800 p-3`}
                           >
                             <div className="h-full bg-gradient-to-br from-gray-700 to-gray-800 rounded-lg" />
                           </div>
@@ -218,7 +218,7 @@ const HowItWorks = () => {
                           <span className="text-white text-sm font-medium">A4</span>
                         </div>
                         <div className="p-4 bg-gray-800 rounded-xl">
-                          <div className="h-3 w-3/4 bg-indigo-500 rounded mb-2" />
+                          <div className="h-3 w-3/4 bg-violet-600 rounded mb-2" />
                           <div className="h-2 w-full bg-gray-700 rounded" />
                           <div className="h-2 w-5/6 bg-gray-700 rounded mt-1" />
                         </div>
@@ -229,14 +229,14 @@ const HowItWorks = () => {
                       <>
                         <div className="flex justify-center mb-6">
                           <div className="w-32 aspect-[3/4] bg-white rounded shadow-xl p-3 transform rotate-6">
-                            <div className="h-2 w-12 bg-gradient-to-r from-indigo-500 to-purple-500 rounded mb-2" />
+                            <div className="h-2 w-12 bg-gradient-to-r from-violet-600 to-purple-600 rounded mb-2" />
                             <div className="h-1 w-full bg-gray-200 rounded mb-1" />
                             <div className="h-1 w-full bg-gray-200 rounded mb-1" />
                             <div className="h-1 w-2/3 bg-gray-200 rounded" />
                           </div>
                         </div>
                         <div className="flex gap-2">
-                          <div className="flex-1 h-10 bg-indigo-500 rounded-lg flex items-center justify-center">
+                          <div className="flex-1 h-10 bg-violet-600 rounded-lg flex items-center justify-center">
                             <span className="text-white text-sm font-medium">Download PDF</span>
                           </div>
                         </div>
@@ -249,7 +249,7 @@ const HowItWorks = () => {
                 <div className="px-6 pb-6">
                   <div className="h-1 bg-gray-800 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-indigo-500 to-purple-500 transition-all duration-500"
+                      className="h-full bg-gradient-to-r from-violet-600 to-purple-600 transition-all duration-500"
                       style={{ width: `${((activeStep + 1) / steps.length) * 100}%` }}
                     />
                   </div>
@@ -258,7 +258,7 @@ const HowItWorks = () => {
             </div>
 
             {/* Floating Elements */}
-            <div className="absolute -top-6 -right-6 w-24 h-24 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-2xl rotate-12 opacity-20 blur-xl" />
+            <div className="absolute -top-6 -right-6 w-24 h-24 bg-gradient-to-br from-violet-600 to-purple-600 rounded-2xl rotate-12 opacity-20 blur-xl" />
             <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full opacity-20 blur-xl" />
           </div>
         </div>
