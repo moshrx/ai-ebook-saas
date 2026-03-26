@@ -12,6 +12,8 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    // TODO: Connect to backend API (e.g., /api/contact) to send email
+    // For now, just show success state as demo
     setSubmitted(true);
     setTimeout(() => {
       setSubmitted(false);

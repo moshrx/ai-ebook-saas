@@ -12,7 +12,7 @@ const Terms = () => {
           
           <div className="prose prose-gray max-w-none">
             <p className="text-gray-600 mb-6">
-              Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+              Last updated: March 26, 2026
             </p>
 
             <section className="mb-8">
@@ -41,15 +41,24 @@ const Terms = () => {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">3. User Accounts</h2>
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">3. Eligibility</h2>
+              <p className="text-gray-600 mb-4">
+                You must be at least 13 years old to use the Service. If you are using the Service on 
+                behalf of an organization, you represent and warrant that you have authority to bind 
+                that organization to these Terms.
+              </p>
+            </section>
+
+            <section className="mb-8">
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">4. User Accounts</h2>
               
-              <h3 className="text-lg font-medium text-gray-900 mb-2">3.1 Registration</h3>
+              <h3 className="text-lg font-medium text-gray-900 mb-2">4.1 Registration</h3>
               <p className="text-gray-600 mb-4">
                 To access certain features of the Service, you must register for an account. You agree 
                 to provide accurate, current, and complete information during registration.
               </p>
 
-              <h3 className="text-lg font-medium text-gray-900 mb-2">3.2 Account Security</h3>
+              <h3 className="text-lg font-medium text-gray-900 mb-2">4.2 Account Security</h3>
               <p className="text-gray-600 mb-4">
                 You are responsible for safeguarding the password and for all activities that occur 
                 under your account. You agree to notify us immediately of any unauthorized use of your account.
@@ -57,7 +66,7 @@ const Terms = () => {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">4. Acceptable Use</h2>
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">5. Acceptable Use</h2>
               <p className="text-gray-600 mb-4">You agree not to use the Service to:</p>
               <ul className="list-disc list-inside text-gray-600 mb-4 space-y-1">
                 <li>Create, upload, or distribute content that violates any laws</li>
@@ -71,16 +80,16 @@ const Terms = () => {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">5. Content Ownership</h2>
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">6. Content Ownership</h2>
               
-              <h3 className="text-lg font-medium text-gray-900 mb-2">5.1 Your Content</h3>
+              <h3 className="text-lg font-medium text-gray-900 mb-2">6.1 Your Content</h3>
               <p className="text-gray-600 mb-4">
                 You retain all rights to the content you upload or create using our Service. By using 
                 the Service, you grant us a limited license to process your content solely for the 
                 purpose of providing the Service to you.
               </p>
 
-              <h3 className="text-lg font-medium text-gray-900 mb-2">5.2 Generated Content</h3>
+              <h3 className="text-lg font-medium text-gray-900 mb-2">6.2 Generated Content</h3>
               <p className="text-gray-600 mb-4">
                 You own the formatted ebooks and PDFs generated through our Service. We claim no 
                 ownership rights over your final output.
@@ -88,15 +97,15 @@ const Terms = () => {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">6. Payment Terms</h2>
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">7. Payment Terms</h2>
               
-              <h3 className="text-lg font-medium text-gray-900 mb-2">6.1 Subscription Plans</h3>
+              <h3 className="text-lg font-medium text-gray-900 mb-2">7.1 Subscription Plans</h3>
               <p className="text-gray-600 mb-4">
                 Some features of the Service require payment. By selecting a paid plan, you agree to 
                 pay all fees in accordance with the billing terms presented at the time of purchase.
               </p>
 
-              <h3 className="text-lg font-medium text-gray-900 mb-2">6.2 Refunds</h3>
+              <h3 className="text-lg font-medium text-gray-900 mb-2">7.2 Refunds</h3>
               <p className="text-gray-600 mb-4">
                 We offer a 14-day money-back guarantee for paid subscriptions. If you&apos;re not satisfied 
                 with the Service, contact us within 14 days of your purchase for a full refund.
@@ -104,7 +113,15 @@ const Terms = () => {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">7. Termination</h2>
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">8. Service Availability</h2>
+              <p className="text-gray-600 mb-4">
+                We strive to keep the Service available, but we do not guarantee uninterrupted access. 
+                We may modify, suspend, or discontinue any part of the Service at any time.
+              </p>
+            </section>
+
+            <section className="mb-8">
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">9. Termination</h2>
               <p className="text-gray-600 mb-4">
                 We may terminate or suspend your account immediately, without prior notice or liability, 
                 for any reason, including breach of these Terms. Upon termination, your right to use the 
@@ -113,7 +130,16 @@ const Terms = () => {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">8. Limitation of Liability</h2>
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">10. Disclaimer of Warranties</h2>
+              <p className="text-gray-600 mb-4">
+                The Service is provided on an &quot;as is&quot; and &quot;as available&quot; basis. We disclaim all 
+                warranties of any kind, whether express or implied, including merchantability, fitness 
+                for a particular purpose, and non-infringement.
+              </p>
+            </section>
+
+            <section className="mb-8">
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">11. Limitation of Liability</h2>
               <p className="text-gray-600 mb-4">
                 In no event shall PageBind, its directors, employees, or agents be liable for any 
                 indirect, incidental, special, consequential, or punitive damages arising out of or 
@@ -122,7 +148,15 @@ const Terms = () => {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">9. Changes to Terms</h2>
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">12. Indemnification</h2>
+              <p className="text-gray-600 mb-4">
+                You agree to defend, indemnify, and hold harmless PageBind from any claims, damages, 
+                liabilities, and expenses arising from your use of the Service or violation of these Terms.
+              </p>
+            </section>
+
+            <section className="mb-8">
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">13. Changes to Terms</h2>
               <p className="text-gray-600 mb-4">
                 We reserve the right to modify these Terms at any time. We will notify users of any 
                 material changes via email or through the Service. Your continued use of the Service 
@@ -131,7 +165,15 @@ const Terms = () => {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">10. Contact Information</h2>
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">14. Governing Law</h2>
+              <p className="text-gray-600 mb-4">
+                These Terms are governed by the laws of the jurisdiction where PageBind operates, 
+                without regard to conflict of law principles.
+              </p>
+            </section>
+
+            <section className="mb-8">
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">15. Contact Information</h2>
               <p className="text-gray-600">
                 Questions about the Terms of Service should be sent to:{" "}
                 <a href="mailto:peiwebstudio@gmail.com" className="text-blue-600 hover:underline">

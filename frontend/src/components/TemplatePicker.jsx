@@ -30,6 +30,26 @@ const templates = [
       accent: '#ffffff',
       text: '#ffffff'
     }
+  },
+  {
+    id: 'minimalMono',
+    name: 'Minimal Mono',
+    description: 'Ultra-minimal monochrome layout',
+    colors: {
+      bg: '#ffffff',
+      accent: '#111827',
+      text: '#6b7280'
+    }
+  },
+  {
+    id: 'sunsetSerif',
+    name: 'Sunset Serif',
+    description: 'Warm editorial palette with serif elegance',
+    colors: {
+      bg: '#fff7ed',
+      accent: '#fb923c',
+      text: '#7c2d12'
+    }
   }
 ];
 
@@ -41,7 +61,7 @@ const TemplatePicker = ({ selectedTemplate, onSelect }) => {
         <p className="text-xs text-gray-500">Select a visual style for your ebook</p>
       </div>
       
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {templates.map((template) => (
           <button
             key={template.id}

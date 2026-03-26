@@ -3,12 +3,15 @@ import { PDFViewer } from '@react-pdf/renderer';
 import DarkProTemplate from '../templates/DarkProTemplate';
 import WarmEditorialTemplate from '../templates/WarmEditorialTemplate';
 import CleanBlueTemplate from '../templates/CleanBlueTemplate';
+import MinimalMonoTemplate from '../templates/MinimalMonoTemplate';
+import SunsetSerifTemplate from '../templates/SunsetSerifTemplate';
 import { pageSizes } from '../lib/constants';
 
 const PDFPreview = ({ 
   bookData, 
   templateId, 
   pageSizeId,
+  selectedFont = 'Helvetica',
   isGenerating 
 }) => {
   const [showFullscreen, setShowFullscreen] = useState(false);
@@ -28,25 +31,33 @@ const PDFPreview = ({
     let docObj;
     switch (templateId) {
       case 'darkPro':
-        docObj = <DarkProTemplate data={bookData} pageSize={pdfPageSize} />;
+        docObj = <DarkProTemplate data={bookData} pageSize={pdfPageSize} fontFamily={selectedFont} />;
         break;
       case 'warmEditorial':
-        docObj = <WarmEditorialTemplate data={bookData} pageSize={pdfPageSize} />;
+        docObj = <WarmEditorialTemplate data={bookData} pageSize={pdfPageSize} fontFamily={selectedFont} />;
         break;
       case 'cleanBlue':
-        docObj = <CleanBlueTemplate data={bookData} pageSize={pdfPageSize} />;
+        docObj = <CleanBlueTemplate data={bookData} pageSize={pdfPageSize} fontFamily={selectedFont} />;
+        break;
+      case 'minimalMono':
+        docObj = <MinimalMonoTemplate data={bookData} pageSize={pdfPageSize} fontFamily={selectedFont} />;
+        break;
+      case 'sunsetSerif':
+        docObj = <SunsetSerifTemplate data={bookData} pageSize={pdfPageSize} fontFamily={selectedFont} />;
         break;
       default:
-        docObj = <DarkProTemplate data={bookData} pageSize={pdfPageSize} />;
+        docObj = <DarkProTemplate data={bookData} pageSize={pdfPageSize} fontFamily={selectedFont} />;
     }
     return { doc: docObj, error: null };
-  }, [bookData, templateId, pdfPageSize]);
+  }, [bookData, templateId, pdfPageSize, selectedFont]);
 
   const getTemplateName = () => {
     switch (templateId) {
       case 'darkPro': return 'Dark Pro';
       case 'warmEditorial': return 'Warm Editorial';
       case 'cleanBlue': return 'Clean Blue';
+      case 'minimalMono': return 'Minimal Mono';
+      case 'sunsetSerif': return 'Sunset Serif';
       default: return 'Ebook';
     }
   };
@@ -109,6 +120,7 @@ const PDFPreview = ({
             width="100%" 
             height="100%"
             style={{ border: 'none' }}
+            showToolbar={false}
           >
             {pdfDocument}
           </PDFViewer>
@@ -136,6 +148,7 @@ const PDFPreview = ({
               width="100%" 
               height="100%"
               style={{ border: 'none', borderRadius: '8px' }}
+              showToolbar={false}
             >
               {pdfDocument}
             </PDFViewer>

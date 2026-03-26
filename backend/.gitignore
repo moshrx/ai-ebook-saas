@@ -7,4 +7,6 @@ yarn-debug.log*
 yarn-error.log*
 uploads/
 coverage/
+leads.jsonl
+leads.csv
 .DS_Store

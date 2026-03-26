@@ -227,6 +227,70 @@ app.post('/api/upload', upload.single('file'), async (req, res) => {
   }
 });
 
+// Lead capture endpoint
+app.post('/api/leads', (req, res) => {
+  const { email, source, title } = req.body || {};
+  const normalizedEmail = String(email || '').trim().toLowerCase();
+  const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail);
+
+  if (!isValidEmail) {
+    return res.status(400).json({ error: 'Valid email is required.' });
+  }
+
+  const lead = {
+    email: normalizedEmail,
+    source: String(source || 'unknown'),
+    title: String(title || ''),
+    timestamp: new Date().toISOString()
+  };
+
+  try {
+    const leadsPath = path.join(__dirname, 'leads.jsonl');
+    fs.appendFileSync(leadsPath, JSON.stringify(lead) + '\n');
+
+    const csvPath = path.join(__dirname, 'leads.csv');
+    if (!fs.existsSync(csvPath)) {
+      fs.writeFileSync(csvPath, 'email,source,title,timestamp\n');
+    }
+    const escapeCsv = (value) => {
+      const safe = String(value ?? '');
+      if (/[",\n]/.test(safe)) {
+        return `"${safe.replace(/"/g, '""')}"`;
+      }
+      return safe;
+    };
+    const row = [
+      escapeCsv(lead.email),
+      escapeCsv(lead.source),
+      escapeCsv(lead.title),
+      escapeCsv(lead.timestamp)
+    ].join(',') + '\n';
+    fs.appendFileSync(csvPath, row);
+  } catch (err) {
+    console.error('Failed to write lead:', err);
+    return res.status(500).json({ error: 'Failed to save lead.' });
+  }
+
+  return res.json({ status: 'ok' });
+});
+
+// Export leads as CSV (protected by passkey)
+app.get('/api/leads/export', (req, res) => {
+  const passkey = String(req.query.passkey || '');
+  if (!process.env.LEADS_PASSKEY || passkey !== process.env.LEADS_PASSKEY) {
+    return res.status(401).json({ error: 'Unauthorized' });
+  }
+
+  const csvPath = path.join(__dirname, 'leads.csv');
+  if (!fs.existsSync(csvPath)) {
+    return res.status(404).json({ error: 'No leads found' });
+  }
+
+  res.setHeader('Content-Type', 'text/csv');
+  res.setHeader('Content-Disposition', 'attachment; filename=\"leads.csv\"');
+  return fs.createReadStream(csvPath).pipe(res);
+});
+
 // Health check endpoint
 app.get('/api/health', (req, res) => {
   res.json({ 
@@ -534,7 +598,7 @@ function mockParseText(text) {
 
     ensureChapter();
 
-    if (isSectionHeading(line) && currentSection && currentSection.content.trim()) {
+    if (isSectionHeading(line)) {
       startSection(line);
       continue;
     }

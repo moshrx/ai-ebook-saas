@@ -1,8 +1,12 @@
 import React from 'react';
 
 const fonts = [
-  { id: 'inter', name: 'Inter', description: 'Clean and modern' },
-  { id: 'georgia', name: 'Georgia', description: 'Classic serif' },
+  { id: 'Helvetica', name: 'Modern (Sans-serif)', description: 'Clean and contemporary' },
+  { id: 'Helvetica-Bold', name: 'Modern Bold', description: 'Strong, high-contrast sans-serif' },
+  { id: 'Times-Roman', name: 'Classic (Serif)', description: 'Elegant and traditional' },
+  { id: 'Times-Bold', name: 'Classic Bold', description: 'Editorial and authoritative' },
+  { id: 'Courier', name: 'Typewriter (Monospace)', description: 'Technical and strict layout' },
+  { id: 'Courier-Bold', name: 'Typewriter Bold', description: 'Monospace with extra weight' },
 ];
 
 import { pageSizes } from '../lib/constants';
@@ -53,7 +57,7 @@ const CustomizePanel = ({
       {/* Page Size Selection */}
       <div>
         <h3 className="text-sm font-medium text-gray-900 mb-3">Page Size</h3>
-        <div className="grid grid-cols-3 gap-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {pageSizes.map((size) => (
             <button
               key={size.id}

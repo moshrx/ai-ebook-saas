@@ -136,7 +136,7 @@ const Footer = () => {
             © {currentYear} PageBind. All rights reserved.
           </p>
           <p className="text-sm text-gray-500">
-            Made with ❤️ by Mohammed
+            Made with care.
           </p>
         </div>
       </div>

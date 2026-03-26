@@ -19,7 +19,7 @@ const getPageSize = (pageSize) => {
   return [width, height];
 };
 
-const createStyles = () => StyleSheet.create({
+const createStyles = (fontFamily) => StyleSheet.create({
   // Cover Page
   coverPage: {
     backgroundColor: '#1a1a2e',
@@ -38,21 +38,21 @@ const createStyles = () => StyleSheet.create({
     marginBottom: 40,
   },
   coverTitle: {
-    fontFamily: 'Times-Roman',
+    fontFamily: fontFamily || 'Times-Roman',
     fontSize: 42,
     color: '#ffffff',
     marginBottom: 20,
     textAlign: 'center',
   },
   coverSubtitle: {
-    fontFamily: 'Helvetica',
+    fontFamily: fontFamily || 'Helvetica',
     fontSize: 18,
     color: '#9ca3af',
     marginBottom: 40,
     textAlign: 'center',
   },
   coverAuthor: {
-    fontFamily: 'Helvetica',
+    fontFamily: fontFamily || 'Helvetica',
     fontSize: 14,
     color: '#1D9E75',
     textTransform: 'uppercase',
@@ -70,7 +70,7 @@ const createStyles = () => StyleSheet.create({
     justifyContent: 'center',
   },
   tocSidebarTitle: {
-    fontFamily: 'Times-Roman',
+    fontFamily: fontFamily || 'Times-Roman',
     fontSize: 28,
     color: '#ffffff',
     marginBottom: 10,
@@ -91,19 +91,19 @@ const createStyles = () => StyleSheet.create({
     marginBottom: 24,
   },
   tocNumber: {
-    fontFamily: 'Helvetica',
+    fontFamily: fontFamily || 'Helvetica',
     fontSize: 14,
     color: '#1D9E75',
     width: 35,
   },
   tocTitle: {
-    fontFamily: 'Helvetica',
+    fontFamily: fontFamily || 'Helvetica',
     fontSize: 13,
     color: '#d1d5db',
     flex: 1,
   },
   tocPageNum: {
-    fontFamily: 'Helvetica',
+    fontFamily: fontFamily || 'Helvetica',
     fontSize: 12,
     color: '#6b7280',
   },
@@ -121,7 +121,7 @@ const createStyles = () => StyleSheet.create({
     borderBottomColor: '#1D9E75',
   },
   chapterNumber: {
-    fontFamily: 'Helvetica',
+    fontFamily: fontFamily || 'Helvetica',
     fontSize: 14,
     color: '#1D9E75',
     textTransform: 'uppercase',
@@ -129,7 +129,7 @@ const createStyles = () => StyleSheet.create({
     marginBottom: 12,
   },
   chapterTitle: {
-    fontFamily: 'Times-Roman',
+    fontFamily: fontFamily || 'Times-Roman',
     fontSize: 32,
     color: '#ffffff',
   },
@@ -138,14 +138,14 @@ const createStyles = () => StyleSheet.create({
     paddingTop: 30,
   },
   sectionTitle: {
-    fontFamily: 'Times-Roman',
+    fontFamily: fontFamily || 'Times-Roman',
     fontSize: 20,
     color: '#ffffff',
     marginTop: 28,
     marginBottom: 16,
   },
   paragraph: {
-    fontFamily: 'Helvetica',
+    fontFamily: fontFamily || 'Helvetica',
     fontSize: 11,
     color: '#d1d5db',
     lineHeight: 1.7,
@@ -154,8 +154,8 @@ const createStyles = () => StyleSheet.create({
   },
 });
 
-const DarkProTemplate = ({ data, pageSize = 'A4' }) => {
-  const styles = createStyles();
+const DarkProTemplate = ({ data, pageSize = 'A4', fontFamily = 'Helvetica' }) => {
+  const styles = createStyles(fontFamily);
   const pdfPageSize = getPageSize(pageSize);
   const getChapterHeader = (chapter, index) => {
     if (chapter?.chapterNumber <= 0) {

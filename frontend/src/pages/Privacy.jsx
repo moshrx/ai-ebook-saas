@@ -12,7 +12,7 @@ const Privacy = () => {
           
           <div className="prose prose-gray max-w-none">
             <p className="text-gray-600 mb-6">
-              Last updated: {new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+              Last updated: March 26, 2026
             </p>
 
             <section className="mb-8">
@@ -83,14 +83,14 @@ const Privacy = () => {
             <section className="mb-8">
               <h2 className="text-2xl font-semibold text-gray-900 mb-4">5. Data Security</h2>
               <p className="text-gray-600 mb-4">
-                We implement appropriate technical and organizational security measures to protect 
+                We implement reasonable technical and organizational safeguards to protect 
                 your information, including:
               </p>
               <ul className="list-disc list-inside text-gray-600 mb-4 space-y-1">
-                <li>Encryption in transit and at rest</li>
-                <li>Regular security audits</li>
                 <li>Access controls and authentication</li>
-                <li>Secure cloud infrastructure</li>
+                <li>Secure storage and transmission practices</li>
+                <li>Monitoring for suspicious activity</li>
+                <li>Internal policies and staff training</li>
               </ul>
             </section>
 
@@ -108,7 +108,55 @@ const Privacy = () => {
             </section>
 
             <section className="mb-8">
-              <h2 className="text-2xl font-semibold text-gray-900 mb-4">7. Contact Us</h2>
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">7. Data Retention</h2>
+              <p className="text-gray-600 mb-4">
+                We retain personal information only as long as necessary to provide the Service, 
+                comply with legal obligations, resolve disputes, and enforce agreements.
+              </p>
+            </section>
+
+            <section className="mb-8">
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">8. Cookies and Analytics</h2>
+              <p className="text-gray-600 mb-4">
+                We may use cookies or similar technologies to remember preferences, measure usage, and 
+                improve the Service. You can control cookies through your browser settings.
+              </p>
+            </section>
+
+            <section className="mb-8">
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">9. Third-Party Services</h2>
+              <p className="text-gray-600 mb-4">
+                We may use trusted third-party providers for hosting, payments, analytics, and AI processing. 
+                These providers only receive the information necessary to perform their services.
+              </p>
+            </section>
+
+            <section className="mb-8">
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">10. International Transfers</h2>
+              <p className="text-gray-600 mb-4">
+                Your information may be processed in countries other than your own. We take steps to ensure 
+                appropriate safeguards are in place for such transfers.
+              </p>
+            </section>
+
+            <section className="mb-8">
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">11. Children&apos;s Privacy</h2>
+              <p className="text-gray-600 mb-4">
+                The Service is not directed to children under 13. We do not knowingly collect personal 
+                information from children under 13.
+              </p>
+            </section>
+
+            <section className="mb-8">
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">12. Changes to This Policy</h2>
+              <p className="text-gray-600 mb-4">
+                We may update this Privacy Policy from time to time. We will post changes on this page 
+                and update the &quot;Last updated&quot; date.
+              </p>
+            </section>
+
+            <section className="mb-8">
+              <h2 className="text-2xl font-semibold text-gray-900 mb-4">13. Contact Us</h2>
               <p className="text-gray-600">
                 If you have questions about this Privacy Policy or our data practices, please contact us at:{" "}
                 <a href="mailto:peiwebstudio@gmail.com" className="text-blue-600 hover:underline">

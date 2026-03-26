@@ -32,7 +32,7 @@ const About = () => {
 
             <div className="bg-gray-50 rounded-xl p-6 mt-8">
               <p className="text-gray-600">
-                Built with ❤️ by <span className="font-semibold text-gray-900">Mohammed</span>
+                Built with care by the PageBind team.
               </p>
             </div>
           </div>

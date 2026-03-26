@@ -19,7 +19,7 @@ const Home = () => {
 
   // Customization state
   const [selectedTemplate, setSelectedTemplate] = useState('darkPro');
-  const [selectedFont, setSelectedFont] = useState('inter');
+  const [selectedFont, setSelectedFont] = useState('Helvetica');
   const [selectedPageSize, setSelectedPageSize] = useState('A4');
 
   // Book data state
@@ -78,10 +78,10 @@ const Home = () => {
       <Header isAppPage={true} />
 
       {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-6 py-8">
-        <div className="grid grid-cols-12 gap-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
           {/* Left Column - Input & Settings */}
-          <div className="col-span-5 space-y-6">
+          <div className="col-span-12 lg:col-span-5 space-y-6">
             {/* Upload Section */}
             <section className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
               <h2 className="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-4">
@@ -136,8 +136,8 @@ const Home = () => {
           </div>
 
           {/* Right Column - Preview */}
-          <div className="col-span-7">
-            <section className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 h-[calc(100vh-180px)] min-h-[600px]">
+          <div className="col-span-12 lg:col-span-7">
+            <section className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6 h-[60vh] md:h-[70vh] lg:h-[calc(100vh-180px)] min-h-[420px]">
               <h2 className="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-4">
                 Preview
               </h2>
@@ -146,6 +146,7 @@ const Home = () => {
                   bookData={bookData}
                   templateId={selectedTemplate}
                   pageSizeId={selectedPageSize}
+                  selectedFont={selectedFont}
                   isGenerating={isParsing}
                 />
               </div>
@@ -157,6 +158,7 @@ const Home = () => {
                 bookData={bookData}
                 templateId={selectedTemplate}
                 pageSizeId={selectedPageSize}
+                selectedFont={selectedFont}
                 disabled={!bookData || isParsing}
               />
             </div>

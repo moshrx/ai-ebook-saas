@@ -86,13 +86,6 @@ const Features = () => {
     },
   ];
 
-  const stats = [
-    { value: '10K+', label: 'Ebooks Created' },
-    { value: '50+', label: 'Templates' },
-    { value: '99.9%', label: 'Uptime' },
-    { value: '< 1min', label: 'Avg. Generation' },
-  ];
-
   return (
     <section id="features" ref={sectionRef} className="py-32 bg-gray-50 relative overflow-hidden">
       {/* Background */}
@@ -141,19 +134,7 @@ const Features = () => {
           ))}
         </div>
 
-        {/* Stats */}
-        <div className="bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 rounded-3xl p-12 shadow-2xl">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-            {stats.map((stat) => (
-              <div key={stat.label} className="text-center">
-                <div className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-indigo-400 via-violet-400 to-purple-400 bg-clip-text text-transparent mb-2">
-                  {stat.value}
-                </div>
-                <div className="text-gray-400 font-medium">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
+
       </div>
     </section>
   );

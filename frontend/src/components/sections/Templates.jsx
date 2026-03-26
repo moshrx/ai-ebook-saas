@@ -24,6 +24,22 @@ const Templates = () => {
       pages: '200+ pages',
       features: ['Warm colors', 'Serif fonts', 'Classic feel'],
     },
+    {
+      name: 'Minimal Mono',
+      description: 'Monochrome layout for manuals, guides, and technical docs',
+      style: 'light',
+      accent: 'from-gray-800 to-gray-500',
+      pages: '90+ pages',
+      features: ['Monochrome', 'Monospace', 'Minimal layout'],
+    },
+    {
+      name: 'Sunset Serif',
+      description: 'Warm editorial palette with refined typography',
+      style: 'warm',
+      accent: 'from-orange-500 to-amber-500',
+      pages: '140+ pages',
+      features: ['Warm palette', 'Serif headers', 'Soft contrast'],
+    },
   ];
 
   return (
