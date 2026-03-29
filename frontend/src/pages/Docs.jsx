@@ -7,8 +7,8 @@ const Docs = () => {
       <Header />
       
       <main className="pt-24 pb-16">
-        <div className="max-w-3xl mx-auto px-6">
-          <h1 className="text-4xl font-bold text-gray-900 mb-8">Documentation</h1>
+        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-8">Documentation</h1>
           
           <div className="prose prose-gray max-w-none">
             {/* Quick Start */}
@@ -72,6 +72,14 @@ const Docs = () => {
                 <div className="border border-gray-200 rounded-lg p-4">
                   <h3 className="font-semibold text-gray-900">Warm Editorial</h3>
                   <p className="text-sm text-gray-600">Elegant warm tones, ideal for novels and creative writing.</p>
+                </div>
+                <div className="border border-gray-200 rounded-lg p-4">
+                  <h3 className="font-semibold text-gray-900">Minimal Mono</h3>
+                  <p className="text-sm text-gray-600">Monochrome layout for manuals, guides, and technical docs.</p>
+                </div>
+                <div className="border border-gray-200 rounded-lg p-4">
+                  <h3 className="font-semibold text-gray-900">Sunset Serif</h3>
+                  <p className="text-sm text-gray-600">Warm editorial palette with refined serif typography.</p>
                 </div>
               </div>
             </section>

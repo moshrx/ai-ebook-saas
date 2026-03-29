@@ -7,8 +7,8 @@ const Terms = () => {
       <Header />
       
       <main className="pt-24 pb-16">
-        <div className="max-w-3xl mx-auto px-6">
-          <h1 className="text-4xl font-bold text-gray-900 mb-8">Terms of Service</h1>
+        <div className="max-w-3xl mx-auto px-4 sm:px-6">
+          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-8">Terms of Service</h1>
           
           <div className="prose prose-gray max-w-none">
             <p className="text-gray-600 mb-6">
