@@ -1,5 +1,6 @@
 import React from 'react';
 import { Document, Page, Text, View, StyleSheet } from '@react-pdf/renderer';
+import { getFontMeta, resolveFont } from '../lib/pdfFonts';
 
 // Standard PDF fonts - no registration needed for built-in fonts
 // Available: Helvetica, Helvetica-Bold, Times-Roman, Times-Bold, Courier, Courier-Bold, Symbol, ZapfDingbats
@@ -19,140 +20,147 @@ const getPageSize = (pageSize) => {
   return [width, height];
 };
 
-const createStyles = (fontFamily) => StyleSheet.create({
-  // Cover Page
-  coverPage: {
-    backgroundColor: '#1a1a2e',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 60,
-  },
-  coverContent: {
-    alignItems: 'center',
-    textAlign: 'center',
-  },
-  accentLine: {
-    width: 80,
-    height: 4,
-    backgroundColor: '#1D9E75',
-    marginBottom: 40,
-  },
-  coverTitle: {
-    fontFamily: fontFamily || 'Times-Roman',
-    fontSize: 42,
-    color: '#ffffff',
-    marginBottom: 20,
-    textAlign: 'center',
-  },
-  coverSubtitle: {
-    fontFamily: fontFamily || 'Helvetica',
-    fontSize: 18,
-    color: '#9ca3af',
-    marginBottom: 40,
-    textAlign: 'center',
-  },
-  coverAuthor: {
-    fontFamily: fontFamily || 'Helvetica',
-    fontSize: 14,
-    color: '#1D9E75',
-    textTransform: 'uppercase',
-    letterSpacing: 3,
-  },
-  // Table of Contents
-  tocPage: {
-    backgroundColor: '#1a1a2e',
-    flexDirection: 'row',
-  },
-  tocSidebar: {
-    width: '35%',
-    backgroundColor: '#16162a',
-    padding: 40,
-    justifyContent: 'center',
-  },
-  tocSidebarTitle: {
-    fontFamily: fontFamily || 'Times-Roman',
-    fontSize: 28,
-    color: '#ffffff',
-    marginBottom: 10,
-  },
-  tocSidebarLine: {
-    width: 40,
-    height: 3,
-    backgroundColor: '#1D9E75',
-  },
-  tocContent: {
-    flex: 1,
-    padding: 40,
-    paddingTop: 60,
-  },
-  tocItem: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    marginBottom: 24,
-  },
-  tocNumber: {
-    fontFamily: fontFamily || 'Helvetica',
-    fontSize: 14,
-    color: '#1D9E75',
-    width: 35,
-  },
-  tocTitle: {
-    fontFamily: fontFamily || 'Helvetica',
-    fontSize: 13,
-    color: '#d1d5db',
-    flex: 1,
-  },
-  tocPageNum: {
-    fontFamily: fontFamily || 'Helvetica',
-    fontSize: 12,
-    color: '#6b7280',
-  },
-  // Chapter Page
-  chapterPage: {
-    backgroundColor: '#1a1a2e',
-    padding: 0,
-  },
-  chapterHeader: {
-    backgroundColor: '#16162a',
-    padding: 40,
-    paddingTop: 50,
-    paddingBottom: 30,
-    borderBottomWidth: 3,
-    borderBottomColor: '#1D9E75',
-  },
-  chapterNumber: {
-    fontFamily: fontFamily || 'Helvetica',
-    fontSize: 14,
-    color: '#1D9E75',
-    textTransform: 'uppercase',
-    letterSpacing: 3,
-    marginBottom: 12,
-  },
-  chapterTitle: {
-    fontFamily: fontFamily || 'Times-Roman',
-    fontSize: 32,
-    color: '#ffffff',
-  },
-  chapterBody: {
-    padding: 40,
-    paddingTop: 30,
-  },
-  sectionTitle: {
-    fontFamily: fontFamily || 'Times-Roman',
-    fontSize: 20,
-    color: '#ffffff',
-    marginTop: 28,
-    marginBottom: 16,
-  },
-  paragraph: {
-    fontFamily: fontFamily || 'Helvetica',
-    fontSize: 11,
-    color: '#d1d5db',
-    lineHeight: 1.7,
-    marginBottom: 14,
-    textAlign: 'justify',
-  },
-});
+const createStyles = (fontFamily) => {
+  // Resolve font variants for reliable bold/italic rendering
+  const fontMeta = getFontMeta(fontFamily);
+  const headingFont = resolveFont(fontFamily, { bold: true, italic: fontMeta.italic });
+  const bodyFont = resolveFont(fontFamily, { bold: fontMeta.bold, italic: fontMeta.italic });
+  
+  return StyleSheet.create({
+    // Cover Page
+    coverPage: {
+      backgroundColor: '#1a1a2e',
+      justifyContent: 'center',
+      alignItems: 'center',
+      padding: 60,
+    },
+    coverContent: {
+      alignItems: 'center',
+      textAlign: 'center',
+    },
+    accentLine: {
+      width: 80,
+      height: 4,
+      backgroundColor: '#1D9E75',
+      marginBottom: 40,
+    },
+    coverTitle: {
+      fontFamily: headingFont,
+      fontSize: 42,
+      color: '#ffffff',
+      marginBottom: 20,
+      textAlign: 'center',
+    },
+    coverSubtitle: {
+      fontFamily: bodyFont,
+      fontSize: 18,
+      color: '#9ca3af',
+      marginBottom: 40,
+      textAlign: 'center',
+    },
+    coverAuthor: {
+      fontFamily: bodyFont,
+      fontSize: 14,
+      color: '#1D9E75',
+      textTransform: 'uppercase',
+      letterSpacing: 3,
+    },
+    // Table of Contents
+    tocPage: {
+      backgroundColor: '#1a1a2e',
+      flexDirection: 'row',
+    },
+    tocSidebar: {
+      width: '35%',
+      backgroundColor: '#16162a',
+      padding: 40,
+      justifyContent: 'center',
+    },
+    tocSidebarTitle: {
+      fontFamily: headingFont,
+      fontSize: 28,
+      color: '#ffffff',
+      marginBottom: 10,
+    },
+    tocSidebarLine: {
+      width: 40,
+      height: 3,
+      backgroundColor: '#1D9E75',
+    },
+    tocContent: {
+      flex: 1,
+      padding: 40,
+      paddingTop: 60,
+    },
+    tocItem: {
+      flexDirection: 'row',
+      alignItems: 'baseline',
+      marginBottom: 24,
+    },
+    tocNumber: {
+      fontFamily: bodyFont,
+      fontSize: 14,
+      color: '#1D9E75',
+      width: 35,
+    },
+    tocTitle: {
+      fontFamily: bodyFont,
+      fontSize: 13,
+      color: '#d1d5db',
+      flex: 1,
+    },
+    tocPageNum: {
+      fontFamily: bodyFont,
+      fontSize: 12,
+      color: '#6b7280',
+    },
+    // Chapter Page
+    chapterPage: {
+      backgroundColor: '#1a1a2e',
+      padding: 0,
+    },
+    chapterHeader: {
+      backgroundColor: '#16162a',
+      padding: 40,
+      paddingTop: 50,
+      paddingBottom: 30,
+      borderBottomWidth: 3,
+      borderBottomColor: '#1D9E75',
+    },
+    chapterNumber: {
+      fontFamily: bodyFont,
+      fontSize: 14,
+      color: '#1D9E75',
+      textTransform: 'uppercase',
+      letterSpacing: 3,
+      marginBottom: 12,
+    },
+    chapterTitle: {
+      fontFamily: headingFont,
+      fontSize: 32,
+      color: '#ffffff',
+    },
+    chapterBody: {
+      padding: 40,
+      paddingTop: 30,
+    },
+    sectionTitle: {
+      fontFamily: headingFont,
+      fontSize: 20,
+      color: '#ffffff',
+      marginTop: 28,
+      marginBottom: 16,
+    },
+    paragraph: {
+      fontFamily: bodyFont,
+      fontSize: 11,
+      color: '#d1d5db',
+      lineHeight: 1.7,
+      marginBottom: 14,
+      textAlign: 'justify',
+    },
+  });
+};
 
 const DarkProTemplate = ({ data, pageSize = 'A4', fontFamily = 'Helvetica' }) => {
   const styles = createStyles(fontFamily);

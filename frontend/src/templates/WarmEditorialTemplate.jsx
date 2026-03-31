@@ -1,5 +1,6 @@
 import React from 'react';
 import { Document, Page, Text, View, StyleSheet } from '@react-pdf/renderer';
+import { getFontMeta, resolveFont } from '../lib/pdfFonts';
 
 // Standard PDF fonts - no registration needed for built-in fonts
 
@@ -17,158 +18,165 @@ const getPageSize = (pageSize) => {
   return [width, height];
 };
 
-const createStyles = (fontFamily) => StyleSheet.create({
-  // Cover Page
-  coverPage: {
-    backgroundColor: '#FAF7F0',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 60,
-  },
-  coverContent: {
-    alignItems: 'center',
-    textAlign: 'center',
-    borderWidth: 2,
-    borderColor: '#3D2B1F',
-    padding: 60,
-    width: '100%',
-  },
-  coverDecorative: {
-    width: 60,
-    height: 2,
-    backgroundColor: '#FAC775',
-    marginBottom: 30,
-  },
-  coverTitle: {
-    fontFamily: fontFamily || 'Times-Roman',
-    fontSize: 40,
-    color: '#3D2B1F',
-    marginBottom: 20,
-    textAlign: 'center',
-  },
-  coverSubtitle: {
-    fontFamily: fontFamily || 'Helvetica',
-    fontSize: 16,
-    color: '#6b5b4f',
-    marginBottom: 40,
-    fontStyle: 'italic',
-    textAlign: 'center',
-  },
-  coverAuthor: {
-    fontFamily: fontFamily || 'Helvetica',
-    fontSize: 13,
-    color: '#3D2B1F',
-    textTransform: 'uppercase',
-    letterSpacing: 4,
-  },
-  // Table of Contents
-  tocPage: {
-    backgroundColor: '#FAF7F0',
-    padding: 60,
-    paddingTop: 80,
-  },
-  tocHeader: {
-    alignItems: 'center',
-    marginBottom: 50,
-  },
-  tocTitle: {
-    fontFamily: fontFamily || 'Times-Roman',
-    fontSize: 24,
-    color: '#3D2B1F',
-    marginBottom: 12,
-  },
-  tocLine: {
-    width: 50,
-    height: 2,
-    backgroundColor: '#FAC775',
-  },
-  tocItem: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    marginBottom: 20,
-    paddingBottom: 8,
-    borderBottomWidth: 1,
-    borderBottomColor: '#e5ddd0',
-    borderStyle: 'dotted',
-  },
-  tocNumber: {
-    fontFamily: fontFamily || 'Times-Roman',
-    fontSize: 13,
-    color: '#FAC775',
-    width: 30,
-  },
-  tocChapterTitle: {
-    fontFamily: fontFamily || 'Times-Roman',
-    fontSize: 13,
-    color: '#3D2B1F',
-    flex: 1,
-  },
-  tocPageNum: {
-    fontFamily: fontFamily || 'Helvetica',
-    fontSize: 12,
-    color: '#6b5b4f',
-  },
-  // Chapter Page
-  chapterPage: {
-    backgroundColor: '#FAF7F0',
-    padding: 60,
-    paddingTop: 50,
-  },
-  chapterHeader: {
-    marginBottom: 40,
-    paddingBottom: 25,
-    borderBottomWidth: 1,
-    borderBottomColor: '#FAC775',
-  },
-  chapterNumber: {
-    fontFamily: fontFamily || 'Helvetica',
-    fontSize: 12,
-    color: '#FAC775',
-    textTransform: 'uppercase',
-    letterSpacing: 3,
-    marginBottom: 10,
-  },
-  chapterTitle: {
-    fontFamily: fontFamily || 'Times-Roman',
-    fontSize: 30,
-    color: '#3D2B1F',
-  },
-  section: {
-    marginBottom: 30,
-  },
-  sectionTitle: {
-    fontFamily: fontFamily || 'Times-Roman',
-    fontSize: 18,
-    color: '#3D2B1F',
-    marginBottom: 16,
-    paddingLeft: 15,
-    borderLeftWidth: 3,
-    borderLeftColor: '#FAC775',
-  },
-  paragraph: {
-    fontFamily: fontFamily || 'Helvetica',
-    fontSize: 11,
-    color: '#4a4039',
-    lineHeight: 1.8,
-    marginBottom: 14,
-    textAlign: 'justify',
-  },
-  sectionDivider: {
-    alignItems: 'center',
-    marginVertical: 30,
-  },
-  dividerLine: {
-    width: 40,
-    height: 1,
-    backgroundColor: '#FAC775',
-  },
-  dividerDiamond: {
-    width: 6,
-    height: 6,
-    backgroundColor: '#FAC775',
-    marginVertical: 6,
-  },
-});
+const createStyles = (fontFamily) => {
+  // Resolve font variants for reliable bold/italic rendering
+  const fontMeta = getFontMeta(fontFamily);
+  const headingFont = resolveFont(fontFamily, { bold: true, italic: fontMeta.italic });
+  const bodyFont = resolveFont(fontFamily, { bold: fontMeta.bold, italic: fontMeta.italic });
+  const italicBodyFont = resolveFont(fontFamily, { bold: fontMeta.bold, italic: true });
+  
+  return StyleSheet.create({
+    // Cover Page
+    coverPage: {
+      backgroundColor: '#FAF7F0',
+      justifyContent: 'center',
+      alignItems: 'center',
+      padding: 60,
+    },
+    coverContent: {
+      alignItems: 'center',
+      textAlign: 'center',
+      borderWidth: 2,
+      borderColor: '#3D2B1F',
+      padding: 60,
+      width: '100%',
+    },
+    coverDecorative: {
+      width: 60,
+      height: 2,
+      backgroundColor: '#FAC775',
+      marginBottom: 30,
+    },
+    coverTitle: {
+      fontFamily: headingFont,
+      fontSize: 40,
+      color: '#3D2B1F',
+      marginBottom: 20,
+      textAlign: 'center',
+    },
+    coverSubtitle: {
+      fontFamily: italicBodyFont,
+      fontSize: 16,
+      color: '#6b5b4f',
+      marginBottom: 40,
+      textAlign: 'center',
+    },
+    coverAuthor: {
+      fontFamily: bodyFont,
+      fontSize: 13,
+      color: '#3D2B1F',
+      textTransform: 'uppercase',
+      letterSpacing: 4,
+    },
+    // Table of Contents
+    tocPage: {
+      backgroundColor: '#FAF7F0',
+      padding: 60,
+      paddingTop: 80,
+    },
+    tocHeader: {
+      alignItems: 'center',
+      marginBottom: 50,
+    },
+    tocTitle: {
+      fontFamily: headingFont,
+      fontSize: 24,
+      color: '#3D2B1F',
+      marginBottom: 12,
+    },
+    tocLine: {
+      width: 50,
+      height: 2,
+      backgroundColor: '#FAC775',
+    },
+    tocItem: {
+      flexDirection: 'row',
+      alignItems: 'baseline',
+      marginBottom: 20,
+      paddingBottom: 8,
+      borderBottomWidth: 1,
+      borderBottomColor: '#e5ddd0',
+      borderStyle: 'dotted',
+    },
+    tocNumber: {
+      fontFamily: headingFont,
+      fontSize: 13,
+      color: '#FAC775',
+      width: 30,
+    },
+    tocChapterTitle: {
+      fontFamily: bodyFont,
+      fontSize: 13,
+      color: '#3D2B1F',
+      flex: 1,
+    },
+    tocPageNum: {
+      fontFamily: bodyFont,
+      fontSize: 12,
+      color: '#6b5b4f',
+    },
+    // Chapter Page
+    chapterPage: {
+      backgroundColor: '#FAF7F0',
+      padding: 60,
+      paddingTop: 50,
+    },
+    chapterHeader: {
+      marginBottom: 40,
+      paddingBottom: 25,
+      borderBottomWidth: 1,
+      borderBottomColor: '#FAC775',
+    },
+    chapterNumber: {
+      fontFamily: bodyFont,
+      fontSize: 12,
+      color: '#FAC775',
+      textTransform: 'uppercase',
+      letterSpacing: 3,
+      marginBottom: 10,
+    },
+    chapterTitle: {
+      fontFamily: headingFont,
+      fontSize: 30,
+      color: '#3D2B1F',
+    },
+    section: {
+      marginBottom: 30,
+    },
+    sectionTitle: {
+      fontFamily: headingFont,
+      fontSize: 18,
+      color: '#3D2B1F',
+      marginBottom: 16,
+      paddingLeft: 15,
+      borderLeftWidth: 3,
+      borderLeftColor: '#FAC775',
+    },
+    paragraph: {
+      fontFamily: bodyFont,
+      fontSize: 11,
+      color: '#4a4039',
+      lineHeight: 1.8,
+      marginBottom: 14,
+      textAlign: 'justify',
+    },
+    sectionDivider: {
+      alignItems: 'center',
+      marginVertical: 30,
+    },
+    dividerLine: {
+      width: 40,
+      height: 1,
+      backgroundColor: '#FAC775',
+    },
+    dividerDiamond: {
+      width: 6,
+      height: 6,
+      backgroundColor: '#FAC775',
+      marginVertical: 6,
+    },
+  });
+};
 
 const WarmEditorialTemplate = ({ data, pageSize = 'A4', fontFamily = 'Helvetica' }) => {
   const styles = createStyles(fontFamily);

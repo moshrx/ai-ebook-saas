@@ -1,5 +1,6 @@
 import React from 'react';
 import { Document, Page, Text, View, StyleSheet } from '@react-pdf/renderer';
+import { getFontMeta, resolveFont } from '../lib/pdfFonts';
 
 // Standard PDF fonts - no registration needed for built-in fonts
 
@@ -16,125 +17,132 @@ const getPageSize = (pageSize) => {
   return [width, height];
 };
 
-const createStyles = (fontFamily) => StyleSheet.create({
-  coverPage: {
-    backgroundColor: '#ffffff',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 70,
-  },
-  coverFrame: {
-    width: '100%',
-    borderWidth: 1,
-    borderColor: '#111827',
-    padding: 50,
-  },
-  coverLabel: {
-    fontFamily: fontFamily || 'Courier',
-    fontSize: 10,
-    letterSpacing: 3,
-    color: '#6b7280',
-    marginBottom: 24,
-    textTransform: 'uppercase',
-  },
-  coverTitle: {
-    fontFamily: fontFamily || 'Courier',
-    fontSize: 36,
-    color: '#111827',
-    marginBottom: 16,
-    textAlign: 'center',
-  },
-  coverSubtitle: {
-    fontFamily: fontFamily || 'Courier',
-    fontSize: 14,
-    color: '#4b5563',
-    textAlign: 'center',
-    marginBottom: 28,
-  },
-  coverAuthor: {
-    fontFamily: fontFamily || 'Courier',
-    fontSize: 12,
-    color: '#111827',
-    textTransform: 'uppercase',
-    letterSpacing: 2,
-  },
-  tocPage: {
-    backgroundColor: '#ffffff',
-    padding: 60,
-    paddingTop: 70,
-  },
-  tocTitle: {
-    fontFamily: fontFamily || 'Courier',
-    fontSize: 20,
-    color: '#111827',
-    marginBottom: 24,
-    textTransform: 'uppercase',
-    letterSpacing: 2,
-  },
-  tocItem: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: '#e5e7eb',
-  },
-  tocNumber: {
-    fontFamily: fontFamily || 'Courier',
-    fontSize: 11,
-    color: '#6b7280',
-    width: 30,
-  },
-  tocChapterTitle: {
-    fontFamily: fontFamily || 'Courier',
-    fontSize: 12,
-    color: '#111827',
-    flex: 1,
-  },
-  tocPageNum: {
-    fontFamily: fontFamily || 'Courier',
-    fontSize: 11,
-    color: '#6b7280',
-  },
-  chapterPage: {
-    backgroundColor: '#ffffff',
-    padding: 60,
-  },
-  chapterHeader: {
-    marginBottom: 30,
-  },
-  chapterNumber: {
-    fontFamily: fontFamily || 'Courier',
-    fontSize: 12,
-    color: '#6b7280',
-    textTransform: 'uppercase',
-    letterSpacing: 3,
-    marginBottom: 8,
-  },
-  chapterTitle: {
-    fontFamily: fontFamily || 'Courier',
-    fontSize: 26,
-    color: '#111827',
-  },
-  section: {
-    marginBottom: 24,
-  },
-  sectionTitle: {
-    fontFamily: fontFamily || 'Courier',
-    fontSize: 14,
-    color: '#111827',
-    marginBottom: 10,
-    textTransform: 'uppercase',
-    letterSpacing: 1,
-  },
-  paragraph: {
-    fontFamily: fontFamily || 'Courier',
-    fontSize: 11,
-    color: '#374151',
-    lineHeight: 1.7,
-    marginBottom: 12,
-    textAlign: 'left',
-  },
-});
+const createStyles = (fontFamily) => {
+  // Resolve font variants for reliable bold/italic rendering
+  const fontMeta = getFontMeta(fontFamily);
+  const headingFont = resolveFont(fontFamily, { bold: true, italic: fontMeta.italic });
+  const bodyFont = resolveFont(fontFamily, { bold: fontMeta.bold, italic: fontMeta.italic });
+  
+  return StyleSheet.create({
+    coverPage: {
+      backgroundColor: '#ffffff',
+      justifyContent: 'center',
+      alignItems: 'center',
+      padding: 70,
+    },
+    coverFrame: {
+      width: '100%',
+      borderWidth: 1,
+      borderColor: '#111827',
+      padding: 50,
+    },
+    coverLabel: {
+      fontFamily: bodyFont,
+      fontSize: 10,
+      letterSpacing: 3,
+      color: '#6b7280',
+      marginBottom: 24,
+      textTransform: 'uppercase',
+    },
+    coverTitle: {
+      fontFamily: headingFont,
+      fontSize: 36,
+      color: '#111827',
+      marginBottom: 16,
+      textAlign: 'center',
+    },
+    coverSubtitle: {
+      fontFamily: bodyFont,
+      fontSize: 14,
+      color: '#4b5563',
+      textAlign: 'center',
+      marginBottom: 28,
+    },
+    coverAuthor: {
+      fontFamily: bodyFont,
+      fontSize: 12,
+      color: '#111827',
+      textTransform: 'uppercase',
+      letterSpacing: 2,
+    },
+    tocPage: {
+      backgroundColor: '#ffffff',
+      padding: 60,
+      paddingTop: 70,
+    },
+    tocTitle: {
+      fontFamily: headingFont,
+      fontSize: 20,
+      color: '#111827',
+      marginBottom: 24,
+      textTransform: 'uppercase',
+      letterSpacing: 2,
+    },
+    tocItem: {
+      flexDirection: 'row',
+      alignItems: 'baseline',
+      paddingVertical: 10,
+      borderBottomWidth: 1,
+      borderBottomColor: '#e5e7eb',
+    },
+    tocNumber: {
+      fontFamily: bodyFont,
+      fontSize: 11,
+      color: '#6b7280',
+      width: 30,
+    },
+    tocChapterTitle: {
+      fontFamily: bodyFont,
+      fontSize: 12,
+      color: '#111827',
+      flex: 1,
+    },
+    tocPageNum: {
+      fontFamily: bodyFont,
+      fontSize: 11,
+      color: '#6b7280',
+    },
+    chapterPage: {
+      backgroundColor: '#ffffff',
+      padding: 60,
+    },
+    chapterHeader: {
+      marginBottom: 30,
+    },
+    chapterNumber: {
+      fontFamily: bodyFont,
+      fontSize: 12,
+      color: '#6b7280',
+      textTransform: 'uppercase',
+      letterSpacing: 3,
+      marginBottom: 8,
+    },
+    chapterTitle: {
+      fontFamily: headingFont,
+      fontSize: 26,
+      color: '#111827',
+    },
+    section: {
+      marginBottom: 24,
+    },
+    sectionTitle: {
+      fontFamily: headingFont,
+      fontSize: 14,
+      color: '#111827',
+      marginBottom: 10,
+      textTransform: 'uppercase',
+      letterSpacing: 1,
+    },
+    paragraph: {
+      fontFamily: bodyFont,
+      fontSize: 11,
+      color: '#374151',
+      lineHeight: 1.7,
+      marginBottom: 12,
+      textAlign: 'left',
+    },
+  });
+};
 
 const MinimalMonoTemplate = ({ data, pageSize = 'A4', fontFamily = 'Courier' }) => {
   const styles = createStyles(fontFamily);

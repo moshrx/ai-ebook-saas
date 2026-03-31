@@ -1,5 +1,6 @@
 import React from 'react';
 import { Document, Page, Text, View, StyleSheet } from '@react-pdf/renderer';
+import { getFontMeta, resolveFont } from '../lib/pdfFonts';
 
 // Standard PDF fonts - no registration needed for built-in fonts
 
@@ -16,133 +17,140 @@ const getPageSize = (pageSize) => {
   return [width, height];
 };
 
-const createStyles = (fontFamily) => StyleSheet.create({
-  coverPage: {
-    backgroundColor: '#fff7ed',
-    justifyContent: 'center',
-    alignItems: 'center',
-    padding: 70,
-  },
-  coverBadge: {
-    paddingHorizontal: 18,
-    paddingVertical: 6,
-    borderRadius: 20,
-    backgroundColor: '#fed7aa',
-    marginBottom: 24,
-  },
-  coverBadgeText: {
-    fontFamily: fontFamily || 'Times-Roman',
-    fontSize: 10,
-    color: '#9a3412',
-    letterSpacing: 2,
-    textTransform: 'uppercase',
-  },
-  coverTitle: {
-    fontFamily: fontFamily || 'Times-Roman',
-    fontSize: 40,
-    color: '#7c2d12',
-    marginBottom: 16,
-    textAlign: 'center',
-  },
-  coverSubtitle: {
-    fontFamily: fontFamily || 'Helvetica',
-    fontSize: 15,
-    color: '#9a3412',
-    marginBottom: 30,
-    textAlign: 'center',
-    fontStyle: 'italic',
-  },
-  coverLine: {
-    width: 80,
-    height: 2,
-    backgroundColor: '#fb923c',
-    marginBottom: 20,
-  },
-  coverAuthor: {
-    fontFamily: fontFamily || 'Helvetica',
-    fontSize: 12,
-    color: '#7c2d12',
-    textTransform: 'uppercase',
-    letterSpacing: 3,
-  },
-  tocPage: {
-    backgroundColor: '#fff7ed',
-    padding: 60,
-    paddingTop: 70,
-  },
-  tocHeader: {
-    marginBottom: 30,
-  },
-  tocTitle: {
-    fontFamily: fontFamily || 'Times-Roman',
-    fontSize: 24,
-    color: '#7c2d12',
-  },
-  tocItem: {
-    flexDirection: 'row',
-    alignItems: 'baseline',
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-    borderBottomColor: '#fde0c7',
-  },
-  tocNumber: {
-    fontFamily: fontFamily || 'Times-Roman',
-    fontSize: 13,
-    color: '#fb923c',
-    width: 30,
-  },
-  tocChapterTitle: {
-    fontFamily: fontFamily || 'Times-Roman',
-    fontSize: 13,
-    color: '#7c2d12',
-    flex: 1,
-  },
-  tocPageNum: {
-    fontFamily: fontFamily || 'Helvetica',
-    fontSize: 12,
-    color: '#9a3412',
-  },
-  chapterPage: {
-    backgroundColor: '#fff7ed',
-    padding: 60,
-  },
-  chapterHeader: {
-    marginBottom: 30,
-    paddingBottom: 16,
-    borderBottomWidth: 2,
-    borderBottomColor: '#fed7aa',
-  },
-  chapterNumber: {
-    fontFamily: fontFamily || 'Helvetica',
-    fontSize: 12,
-    color: '#fb923c',
-    textTransform: 'uppercase',
-    letterSpacing: 3,
-    marginBottom: 10,
-  },
-  chapterTitle: {
-    fontFamily: fontFamily || 'Times-Roman',
-    fontSize: 30,
-    color: '#7c2d12',
-  },
-  section: {
-    marginBottom: 26,
-  },
-  sectionTitle: {
-    fontFamily: fontFamily || 'Times-Roman',
-    fontSize: 17,
-    color: '#7c2d12',
-    marginBottom: 12,
-  },
-  paragraph: {
-    fontFamily: fontFamily || 'Helvetica',
-    fontSize: 11,
-    color: '#7c2d12',
-    lineHeight: 1.7,
-    marginBottom: 12,
-    textAlign: 'justify',
-  },
-});
+const createStyles = (fontFamily) => {
+  // Resolve font variants for reliable bold/italic rendering
+  const fontMeta = getFontMeta(fontFamily);
+  const headingFont = resolveFont(fontFamily, { bold: true, italic: fontMeta.italic });
+  const bodyFont = resolveFont(fontFamily, { bold: fontMeta.bold, italic: fontMeta.italic });
+  const italicBodyFont = resolveFont(fontFamily, { bold: fontMeta.bold, italic: true });
+  
+  return StyleSheet.create({
+    coverPage: {
+      backgroundColor: '#fff7ed',
+      justifyContent: 'center',
+      alignItems: 'center',
+      padding: 70,
+    },
+    coverBadge: {
+      paddingHorizontal: 18,
+      paddingVertical: 6,
+      borderRadius: 20,
+      backgroundColor: '#fed7aa',
+      marginBottom: 24,
+    },
+    coverBadgeText: {
+      fontFamily: bodyFont,
+      fontSize: 10,
+      color: '#9a3412',
+      letterSpacing: 2,
+      textTransform: 'uppercase',
+    },
+    coverTitle: {
+      fontFamily: headingFont,
+      fontSize: 40,
+      color: '#7c2d12',
+      marginBottom: 16,
+      textAlign: 'center',
+    },
+    coverSubtitle: {
+      fontFamily: italicBodyFont,
+      fontSize: 15,
+      color: '#9a3412',
+      marginBottom: 30,
+      textAlign: 'center',
+    },
+    coverLine: {
+      width: 80,
+      height: 2,
+      backgroundColor: '#fb923c',
+      marginBottom: 20,
+    },
+    coverAuthor: {
+      fontFamily: bodyFont,
+      fontSize: 12,
+      color: '#7c2d12',
+      textTransform: 'uppercase',
+      letterSpacing: 3,
+    },
+    tocPage: {
+      backgroundColor: '#fff7ed',
+      padding: 60,
+      paddingTop: 70,
+    },
+    tocHeader: {
+      marginBottom: 30,
+    },
+    tocTitle: {
+      fontFamily: headingFont,
+      fontSize: 24,
+      color: '#7c2d12',
+    },
+    tocItem: {
+      flexDirection: 'row',
+      alignItems: 'baseline',
+      paddingVertical: 12,
+      borderBottomWidth: 1,
+      borderBottomColor: '#fde0c7',
+    },
+    tocNumber: {
+      fontFamily: headingFont,
+      fontSize: 13,
+      color: '#fb923c',
+      width: 30,
+    },
+    tocChapterTitle: {
+      fontFamily: bodyFont,
+      fontSize: 13,
+      color: '#7c2d12',
+      flex: 1,
+    },
+    tocPageNum: {
+      fontFamily: bodyFont,
+      fontSize: 12,
+      color: '#9a3412',
+    },
+    chapterPage: {
+      backgroundColor: '#fff7ed',
+      padding: 60,
+    },
+    chapterHeader: {
+      marginBottom: 30,
+      paddingBottom: 16,
+      borderBottomWidth: 2,
+      borderBottomColor: '#fed7aa',
+    },
+    chapterNumber: {
+      fontFamily: bodyFont,
+      fontSize: 12,
+      color: '#fb923c',
+      textTransform: 'uppercase',
+      letterSpacing: 3,
+      marginBottom: 10,
+    },
+    chapterTitle: {
+      fontFamily: headingFont,
+      fontSize: 30,
+      color: '#7c2d12',
+    },
+    section: {
+      marginBottom: 26,
+    },
+    sectionTitle: {
+      fontFamily: headingFont,
+      fontSize: 17,
+      color: '#7c2d12',
+      marginBottom: 12,
+    },
+    paragraph: {
+      fontFamily: bodyFont,
+      fontSize: 11,
+      color: '#7c2d12',
+      lineHeight: 1.7,
+      marginBottom: 12,
+      textAlign: 'justify',
+    },
+  });
+};
 
 const SunsetSerifTemplate = ({ data, pageSize = 'A4', fontFamily = 'Times-Roman' }) => {
   const styles = createStyles(fontFamily);
